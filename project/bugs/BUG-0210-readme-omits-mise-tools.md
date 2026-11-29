@@ -34,4 +34,4 @@ It enters at implement. Minor, because a contributor gets more than the README s
 
 ## Closed by
 
-Not closed: no fix and no regression check exist yet.
+Closed by pull request #91, which names all five tools `mise install` fetches. No check guards it: `bin/check-docs.lua` reads mappings and commands, not tool lists.
