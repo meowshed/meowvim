@@ -3,7 +3,6 @@ id: SPC-0030
 artifact: spec
 status: live
 revised: 2026-09-27
-checked-at:
 states: [REQ-0400, REQ-0410, REQ-0420, REQ-0430, REQ-0440, REQ-0445]
 ---
 
