@@ -31,7 +31,7 @@ M.defaults = {
     relative_numbers = true,
     wrap = false,
     -- These two are the live switches behind <leader>oa / <leader>of;
-    -- utils/toggles.lua reads them and <leader>op persists them back here.
+    -- lua/meowvim/util/toggles.lua reads them and <leader>op persists them back here.
     auto_save = false,
     format_on_save = true,
   },
