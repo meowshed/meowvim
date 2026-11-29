@@ -35,4 +35,4 @@ It enters at implement. Minor, because no file in the tree uses LuaJIT-only synt
 
 ## Closed by
 
-Not closed: no fix and no regression check exist yet.
+Closed by pull request #90, which sets `syntax = "LuaJIT"`. The lint job pipes `local x = 0x1LL` through `stylua --check -`, so a setting that rejects LuaJIT literals fails CI.

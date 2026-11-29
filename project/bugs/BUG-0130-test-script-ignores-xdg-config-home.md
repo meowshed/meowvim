@@ -34,4 +34,4 @@ It enters at requirements. Minor, because it hides an invalid config only for us
 
 ## Closed by
 
-Not closed: no fix and no regression check exist yet.
+Closed by pull request #88. `bin/test-config-selftest.sh` runs the reproduction with an empty `HOME` and an invalid config under `XDG_CONFIG_HOME`, and expects the test to fail; it fails against the script as it stood before.

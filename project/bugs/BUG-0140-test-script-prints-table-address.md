@@ -34,4 +34,4 @@ It enters at requirements. Minor, because the test still fails when it should; o
 
 ## Closed by
 
-Not closed: no fix and no regression check exist yet.
+Closed by pull request #88. The same self-test expects the failure message to read "User config validation failed: editor.tabstop: must be <= 8", where the script as it stood before printed a table address.
