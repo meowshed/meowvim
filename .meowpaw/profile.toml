@@ -3,13 +3,14 @@
 # place. Fill each value from what the repository already does, never from what
 # it might do.
 
-# One command per verification verb, each run by the shell from the
-# repository's root. Leave out a verb the repository has no command for, and
-# the harness reports it as unresolved.
-[verbs]
-format = "stylua --check lua/ init.lua"
-lint = "luacheck lua/ init.lua"
-test = "bash bin/test-config.sh"
+# One command per verification stage, each run by the shell from the
+# repository's root. Each runs the mise task of the same name, so a local run
+# and CI run the same commands. Leave out a stage the repository has no command
+# for, and the harness reports it as unresolved: there is no type-check or build.
+[stages]
+format = "mise run --force format"
+lint = "mise run --force lint"
+test = "mise run --force test"
 
 # The commit convention the history already follows: the longest subject, the
 # trailers every commit carries, and each type with what it means for a
