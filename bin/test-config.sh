@@ -93,19 +93,35 @@ test_health_checks() {
 test_user_config() {
     log_test "Validating user config..."
     
-    local user_config="$HOME/.config/meowvim/config.lua"
-    if [ ! -f "$user_config" ]; then
+    # Ask the configuration which file it loads: it reads $XDG_CONFIG_HOME
+    # before ~/.config, and the shell can't tell which one it picked.
+    local lua_script='
+local config = require("meowvim.config")
+if vim.fn.filereadable(config.get_config_path()) == 0 then
+  io.write("\nMEOWVIM_NONE\n")
+else
+  local ok, errors = config.validate()
+  if ok then
+    io.write("\nMEOWVIM_VALID\n")
+  else
+    io.write("\nMEOWVIM_INVALID: " .. table.concat(errors, "; ") .. "\n")
+  end
+end
+'
+    
+    local output
+    output=$(nvim --headless "+lua $lua_script" +qa 2>&1)
+    
+    if echo "$output" | grep -q "^MEOWVIM_NONE"; then
         log_info "No user config found (optional)"
         return 0
-    fi
-    
-    local output=$(nvim --headless "+lua local config = require('meowvim.config'); local ok, err = config.validate(); print(ok and 'OK' or tostring(err))" +qa 2>&1)
-    
-    if echo "$output" | grep -q "OK"; then
+    elif echo "$output" | grep -q "^MEOWVIM_VALID"; then
         log_success "User config validates successfully"
         return 0
     else
-        log_error "User config validation failed: $output"
+        local errors
+        errors=$(echo "$output" | sed -n 's/^MEOWVIM_INVALID: //p')
+        log_error "User config validation failed: ${errors:-$output}"
         return 1
     fi
 }
@@ -295,4 +311,8 @@ main() {
     fi
 }
 
-main "$@"
+# Sourcing the file defines the tests without running them, so a self-test can
+# call one test on its own.
+if [[ "${BASH_SOURCE[0]}" == "$0" ]]; then
+    main "$@"
+fi

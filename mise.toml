@@ -35,6 +35,10 @@ run = "luacheck lua/ init.lua"
 description = "Run the config tests against $NVIM_CONFIG (default ~/.config/nvim)"
 run = "bash bin/test-config.sh"
 
+[tasks.selftest]
+description = "Check that the test script validates the user config it loads"
+run = "bash bin/test-config-selftest.sh"
+
 [tasks.check]
-description = "Run format, lint and test"
-depends = ["format", "lint", "test"]
+description = "Run format, lint, test and selftest"
+depends = ["format", "lint", "test", "selftest"]
