@@ -2,8 +2,8 @@
 id: SPC-0060
 artifact: spec
 status: live
-revised: 2026-09-27
-states: [REQ-0700, REQ-0710, REQ-0720, REQ-0740, REQ-0750, REQ-0760]
+revised: 2026-11-29
+states: [REQ-0700, REQ-0710, REQ-0720, REQ-0740, REQ-0750, REQ-0760, REQ-0701, REQ-0703, REQ-0705, REQ-0707]
 ---
 
 <!-- Written to the writing standard meow-prose ships: lead with the answer, give each rule its reason in the same sentence, and show the failing case. -->
@@ -32,6 +32,10 @@ It must do the following, as the requirements in force state:
 - The configuration must show the indentation scope around the cursor. (REQ-0740)
 - The configuration must keep scratch notes for each working directory. (REQ-0750)
 - The configuration must let the user annotate lines for review and export the annotations. (REQ-0760)
+- `y` must leave the cursor where Vim's own `y` leaves it. (REQ-0701)
+- Writing a buffer must not show a progress message for the write. (REQ-0703)
+- `zr` and `zm` must open and close one fold level per press while ufo manages the folds. (REQ-0705)
+- Auto-save must write only the buffer being edited. (REQ-0707)
 
 What it does now:
 

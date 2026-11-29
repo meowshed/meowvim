@@ -3,7 +3,7 @@ id: ADR-0980
 artifact: adr
 status: approved
 revised: 2026-11-19
-addresses: []
+addresses: [REQ-0701]
 supersedes: []
 ---
 
