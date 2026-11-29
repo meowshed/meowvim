@@ -22,7 +22,7 @@ macOS (Darwin 27.0, arm64), Neovim 0.12.5, at revision `b1b9543`. Neovim ran hea
 
 ## What the system does
 
-`<leader>br` maps to `:BufRename<CR>`, and running it fails with `E492: Not an editor command: BufRename`. Nothing in the repository defines `BufRename` (`lua/config/keymaps.lua:490`).
+`<leader>br` maps to `:BufRename<CR>`, and running it fails with `E492: Not an editor command: BufRename`. Nothing in the repository defines `BufRename` (`lua/meowvim/keymaps/`).
 
 ## What it should do, and why
 

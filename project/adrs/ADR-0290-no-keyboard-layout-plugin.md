@@ -37,7 +37,7 @@ Not recorded in the sources.
 
 ## Consequences
 
-Insert mode maps the Cyrillic `оо` to Escape instead, at `lua/config/keymaps.lua:1755`.
+Insert mode maps the Cyrillic `оо` to Escape instead, at `lua/meowvim/keymaps/`.
 
 ## How I will know it was realised
 

@@ -13,6 +13,6 @@ verification: static
 
 # REQ-0840
 
-The documentation MUST say where the mappings that aren't in `lua/config/keymaps.lua` are declared.
+The documentation MUST say where the mappings that aren't in `lua/meowvim/keymaps/` are declared.
 
 (from https://github.com/meowshed/meowvim/pull/55, high)

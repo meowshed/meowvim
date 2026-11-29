@@ -22,7 +22,7 @@ macOS (Darwin 27.0, arm64), Neovim 0.12.5, at revision `b1b9543`. Neovim ran hea
 
 ## What the system does
 
-Neovim starts with `tabstop=2 shiftwidth=2 number=true wrap=false cmdheight=1 pumheight=10`. `init.lua:26` applies the user's settings, then `init.lua:34` runs `lua/config/options.lua`, which sets the same options unconditionally.
+Neovim starts with `tabstop=2 shiftwidth=2 number=true wrap=false cmdheight=1 pumheight=10`. `init.lua:26` applies the user's settings, then `init.lua:34` runs `lua/meowvim/options.lua`, which sets the same options unconditionally.
 
 ## What it should do, and why
 
