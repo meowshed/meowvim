@@ -2,7 +2,7 @@
 
 <!-- meow-flow index -->
 
-181 requirements in all: 121 approved, 21 rejected, 1 superseded, 38 withdrawn.
+185 requirements in all: 125 approved, 21 rejected, 1 superseded, 38 withdrawn.
 
 | Identifier | What it requires | Status |
 | --- | --- | --- |
@@ -95,6 +95,10 @@
 | [REQ-0698](REQ-0698-crate-completion-in-cargo-toml.md) | Crate completions MUST appear only in `Cargo.toml`. | approved |
 | [REQ-0699](REQ-0699-code-lens-on-demand.md) | The configuration MUST show code lenses only when the user asks for them. | approved |
 | [REQ-0700](REQ-0700-session-restore-conditions.md) | The configuration MUST restore a session only when Neovim starts with no file arguments and a session exists for the directory. | approved |
+| [REQ-0701](REQ-0701-y-keeps-the-cursor-movement.md) | `y` MUST leave the cursor where Vim's own `y` leaves it. | approved |
+| [REQ-0703](REQ-0703-no-write-progress-message.md) | Writing a buffer MUST NOT show a progress message for the write. | approved |
+| [REQ-0705](REQ-0705-zr-and-zm-step-one-fold-level.md) | `zr` and `zm` MUST open and close one fold level per press while ufo manages the folds. | approved |
+| [REQ-0707](REQ-0707-auto-save-writes-the-current-buffer-only.md) | Auto-save MUST write only the buffer being edited. | approved |
 | [REQ-0710](REQ-0710-hidden-files-in-pickers.md) | The file and project pickers MUST list hidden dotfiles. | approved |
 | [REQ-0720](REQ-0720-hidden-files-in-explorer.md) | The file explorer MUST show hidden dotfiles and directories. | approved |
 | [REQ-0740](REQ-0740-indent-scope-visible.md) | The configuration MUST show the indentation scope around the cursor. | approved |
@@ -192,7 +196,7 @@ By topic:
 
 - diagnostics: REQ-1000, REQ-1010, REQ-1020
 - docs: REQ-0108, REQ-0109, REQ-0800, REQ-0810, REQ-0820, REQ-0830, REQ-0840, REQ-0850, REQ-0860, REQ-0870, REQ-0875, REQ-0877, REQ-0878, REQ-0880, REQ-0881, REQ-0882, REQ-0883, REQ-0884, REQ-0885, REQ-0886, REQ-0887, REQ-0888, REQ-0889, REQ-0890, REQ-0891, REQ-0892, REQ-0893, REQ-0894, REQ-0895, REQ-0896, REQ-0897, REQ-0898, REQ-0899
-- editing: REQ-0600, REQ-0605, REQ-0606, REQ-0607, REQ-0610, REQ-0615, REQ-0620, REQ-0630, REQ-0640, REQ-0645, REQ-0650, REQ-0660, REQ-0670, REQ-0680, REQ-0690, REQ-0694, REQ-0696, REQ-0697, REQ-0698, REQ-0699
+- editing: REQ-0600, REQ-0605, REQ-0606, REQ-0607, REQ-0610, REQ-0615, REQ-0620, REQ-0630, REQ-0640, REQ-0645, REQ-0650, REQ-0660, REQ-0670, REQ-0680, REQ-0690, REQ-0694, REQ-0696, REQ-0697, REQ-0698, REQ-0699, REQ-0701, REQ-0703, REQ-0705, REQ-0707
 - git: REQ-1100, REQ-1110
 - keymaps: REQ-0500, REQ-0510, REQ-0520, REQ-0530, REQ-0540, REQ-0550, REQ-0560, REQ-0570, REQ-0580, REQ-0590, REQ-0591, REQ-0592, REQ-0593, REQ-0595
 - platform: REQ-0100, REQ-0101, REQ-0105, REQ-0106, REQ-0107, REQ-0110, REQ-0111, REQ-0112, REQ-0113, REQ-0114, REQ-0115, REQ-0116, REQ-0120, REQ-0130, REQ-0140, REQ-0150, REQ-0160, REQ-0170, REQ-0180, REQ-0190, REQ-0195
