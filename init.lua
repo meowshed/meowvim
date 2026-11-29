@@ -47,6 +47,20 @@ if not (vim.uv or vim.loop).fs_stat(lazypath) then
     vim.fn.getchar()
     os.exit(1)
   end
+
+  -- lazy-lock.json pins lazy.nvim like any plugin, but `stable` is a different
+  -- commit. Check out the locked one, so a fresh machine starts from the version
+  -- the lock records and `Lazy restore` leaves that lock entry alone. A lock
+  -- that is missing or unreadable keeps the `stable` clone.
+  local lock_file = io.open(vim.fn.stdpath("config") .. "/lazy-lock.json", "r")
+  if lock_file then
+    local ok, lock = pcall(vim.json.decode, lock_file:read("*a"))
+    lock_file:close()
+    local entry = ok and type(lock) == "table" and lock["lazy.nvim"] or nil
+    if type(entry) == "table" and type(entry.commit) == "string" then
+      vim.fn.system({ "git", "-C", lazypath, "checkout", "--quiet", entry.commit })
+    end
+  end
 end
 vim.opt.rtp:prepend(lazypath)
 
