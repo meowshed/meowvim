@@ -31,7 +31,7 @@ else
   vim.g.maplocalleader = "\\"
 end
 
-require("config/options")
+require("config.options")
 require("utils.toggles").setup()
 
 local lazypath = vim.fn.stdpath("data") .. "/lazy/lazy.nvim"
@@ -82,7 +82,7 @@ require("lazy").setup({
 
 require("utils.hooks").setup()
 require("utils.patches").setup()
-require("config/keymaps").setup()
+require("config.keymaps").setup()
 
 -- Setup meowvim commands and file watcher
 if config_ok then
