@@ -2,7 +2,7 @@
 
 <!-- meow-flow index -->
 
-179 requirements in all: 116 approved, 3 draft, 21 rejected, 1 superseded, 38 withdrawn.
+179 requirements in all: 119 approved, 21 rejected, 1 superseded, 38 withdrawn.
 
 | Identifier | What it requires | Status |
 | --- | --- | --- |
@@ -156,9 +156,9 @@
 | [REQ-0988](REQ-0988-formatter-parses-luajit.md) | The formatter MUST parse the Lua dialect Neovim runs, LuaJIT. | approved |
 | [REQ-0990](REQ-0990-harness-files-tracked.md) | The repository MUST keep `CLAUDE.md` and `.meowpaw/profile.toml` in version control. | approved |
 | [REQ-0995](REQ-0995-no-agent-configuration.md) | The repository MUST NOT carry configuration for an AI agent. | withdrawn |
-| [REQ-0997](REQ-0997-ci-runs-on-pinned-versions.md) | CI MUST run on the versions the repository pins: the tools in `mise.toml`, the plugin commits in `lazy-lock.json` and each action by commit. | draft |
-| [REQ-0998](REQ-0998-restore-leaves-the-lock-unchanged.md) | Starting the configuration on a machine with no plugins and restoring them MUST leave `lazy-lock.json` unchanged. | draft |
-| [REQ-0999](REQ-0999-a-test-fails-when-its-condition-breaks.md) | Each check in `bin/test-config.sh` MUST fail when the condition it names is broken. | draft |
+| [REQ-0997](REQ-0997-ci-runs-on-pinned-versions.md) | CI MUST run on the versions the repository pins: the tools in `mise.toml`, the plugin commits in `lazy-lock.json` and each action by commit. | approved |
+| [REQ-0998](REQ-0998-restore-leaves-the-lock-unchanged.md) | Starting the configuration on a machine with no plugins and restoring them MUST leave `lazy-lock.json` unchanged. | approved |
+| [REQ-0999](REQ-0999-a-test-fails-when-its-condition-breaks.md) | Each check in `bin/test-config.sh` MUST fail when the condition it names is broken. | approved |
 | [REQ-1000](REQ-1000-startup-trends-with-any-history.md) | `:StartupTrends` MUST show the recorded startups whenever at least one is recorded. | approved |
 | [REQ-1010](REQ-1010-health-passes-supported-versions.md) | The health check MUST pass the version check on every Neovim release at or above 0.12. | approved |
 | [REQ-1020](REQ-1020-health-names-installed-plugins.md) | The health check MUST name only plugins the configuration installs. | approved |

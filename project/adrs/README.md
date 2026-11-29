@@ -2,7 +2,7 @@
 
 <!-- meow-flow index -->
 
-86 decisions in all: 59 approved, 3 draft, 24 superseded.
+86 decisions in all: 62 approved, 24 superseded.
 
 | Identifier | What it concluded | Status |
 | --- | --- | --- |
@@ -89,7 +89,7 @@
 | [ADR-1010](ADR-1010-noice-hides-write-messages-by-their-text.md) | noice hides write messages by their text | approved |
 | [ADR-1020](ADR-1020-zr-and-zm-step-one-fold-level-under-ufo.md) | `zr` and `zm` step one fold level under ufo | approved |
 | [ADR-1030](ADR-1030-auto-save-writes-only-the-current-buffer.md) | auto-save writes only the current buffer | approved |
-| [ADR-1040](ADR-1040-ci-and-local-runs-use-the-pinned-versions.md) | CI and local runs use the pinned versions | draft |
-| [ADR-1050](ADR-1050-lazy-nvim-starts-at-its-locked-commit.md) | lazy.nvim starts at its locked commit | draft |
-| [ADR-1060](ADR-1060-a-self-test-guards-the-test-script.md) | A self-test guards the test script | draft |
+| [ADR-1040](ADR-1040-ci-and-local-runs-use-the-pinned-versions.md) | CI and local runs use the pinned versions | approved |
+| [ADR-1050](ADR-1050-lazy-nvim-starts-at-its-locked-commit.md) | lazy.nvim starts at its locked commit | approved |
+| [ADR-1060](ADR-1060-a-self-test-guards-the-test-script.md) | A self-test guards the test script | approved |
 <!-- /meow-flow index -->

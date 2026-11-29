@@ -1,7 +1,7 @@
 ---
 id: ADR-1040
 artifact: adr
-status: draft
+status: approved
 revised: 2026-11-29
 addresses: [REQ-0997]
 supersedes: []
