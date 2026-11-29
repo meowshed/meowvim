@@ -3,7 +3,7 @@ id: REQ-1300
 artifact: requirement
 topic: structure
 class: non-functional
-status: draft
+status: approved
 revised: 2026-11-29
 elaborates: []
 verification: static

@@ -2,7 +2,7 @@
 
 <!-- meow-flow index -->
 
-181 requirements in all: 119 approved, 2 draft, 21 rejected, 1 superseded, 38 withdrawn.
+181 requirements in all: 121 approved, 21 rejected, 1 superseded, 38 withdrawn.
 
 | Identifier | What it requires | Status |
 | --- | --- | --- |
@@ -73,7 +73,7 @@
 | [REQ-0591](REQ-0591-jump-by-label.md) | The configuration MUST let the user jump to any visible match by typing its label. | approved |
 | [REQ-0592](REQ-0592-one-key-terminal.md) | One key MUST toggle a terminal from both normal mode and terminal mode. | approved |
 | [REQ-0593](REQ-0593-completion-without-arrows.md) | The completion menu MUST be navigable without the arrow keys. | approved |
-| [REQ-0595](REQ-0595-keymap-modules-follow-the-leader-groups.md) | Each module under `lua/meowvim/keymaps/` MUST declare the mappings of one topic, the one its file name gives. | draft |
+| [REQ-0595](REQ-0595-keymap-modules-follow-the-leader-groups.md) | Each module under `lua/meowvim/keymaps/` MUST declare the mappings of one topic, the one its file name gives. | approved |
 | [REQ-0600](REQ-0600-no-format-over-5000-lines.md) | The configuration MUST NOT format a buffer longer than 5000 lines on save. | approved |
 | [REQ-0605](REQ-0605-auto-pair-brackets.md) | When the user types an opening bracket or quote, the configuration MUST insert its closing one. | approved |
 | [REQ-0606](REQ-0606-tab-out-of-brackets.md) | The configuration MUST let the user tab out of a closing bracket. | withdrawn |
@@ -186,7 +186,7 @@
 | [REQ-1236](REQ-1236-no-hardcoded-config-path-in-scripts.md) | Scripts MUST NOT hardcode `~/.config/nvim`. | rejected |
 | [REQ-1238](REQ-1238-no-backup-files-committed.md) | The repository MUST NOT carry backup files such as `lualine.lua.backup`. | rejected |
 | [REQ-1240](REQ-1240-copilot-env-exactly-true.md) | Copilot MUST turn on only when `MEOW_ENABLE_COPILOT` is exactly `"true"`. | rejected |
-| [REQ-1300](REQ-1300-code-lives-under-one-namespace.md) | The Lua modules the configuration owns MUST live under `lua/meowvim/` or `lua/plugins/`. | draft |
+| [REQ-1300](REQ-1300-code-lives-under-one-namespace.md) | The Lua modules the configuration owns MUST live under `lua/meowvim/` or `lua/plugins/`. | approved |
 
 By topic:
 

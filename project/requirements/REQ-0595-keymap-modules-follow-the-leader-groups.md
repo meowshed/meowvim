@@ -3,7 +3,7 @@ id: REQ-0595
 artifact: requirement
 topic: keymaps
 class: non-functional
-status: draft
+status: approved
 revised: 2026-11-29
 elaborates: []
 verification: judgement

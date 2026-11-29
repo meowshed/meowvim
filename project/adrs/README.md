@@ -2,7 +2,7 @@
 
 <!-- meow-flow index -->
 
-87 decisions in all: 62 approved, 1 draft, 24 superseded.
+87 decisions in all: 63 approved, 24 superseded.
 
 | Identifier | What it concluded | Status |
 | --- | --- | --- |
@@ -92,5 +92,5 @@
 | [ADR-1040](ADR-1040-ci-and-local-runs-use-the-pinned-versions.md) | CI and local runs use the pinned versions | approved |
 | [ADR-1050](ADR-1050-lazy-nvim-starts-at-its-locked-commit.md) | lazy.nvim starts at its locked commit | approved |
 | [ADR-1060](ADR-1060-a-self-test-guards-the-test-script.md) | A self-test guards the test script | approved |
-| [ADR-1070](ADR-1070-one-namespace-and-keymaps-by-area.md) | The code lives under one namespace and the keymaps split by area | draft |
+| [ADR-1070](ADR-1070-one-namespace-and-keymaps-by-area.md) | The code lives under one namespace and the keymaps split by area | approved |
 <!-- /meow-flow index -->
