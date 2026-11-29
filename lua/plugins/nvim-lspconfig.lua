@@ -120,7 +120,7 @@ return {
         },
       },
       ts_ls = {
-        -- <leader>co is mapped globally in lua/meowvim/keymaps.lua and checks the
+        -- <leader>co is mapped globally in lua/meowvim/keymaps/code.lua and checks the
         -- filetype itself, so no buffer-local mapping is needed here.
         on_attach = function(client)
           client.server_capabilities.documentFormattingProvider = false

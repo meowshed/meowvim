@@ -5,7 +5,7 @@
 -- @brief: Debug Adapter Protocol (DAP) client for debugging integration.
 --
 -- Adapters and launch configurations only; the <leader>d keymaps live in
--- lua/meowvim/keymaps.lua, which is what lets this plugin stay lazy — it used to
+-- lua/meowvim/keymaps/test_debug.lua, which is what lets this plugin stay lazy — it used to
 -- register them here and therefore loaded on every startup together with
 -- dap-ui, dap-go, dap-python, nvim-nio and dap-virtual-text.
 

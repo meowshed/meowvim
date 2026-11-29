@@ -6,7 +6,7 @@
 
 return {
   "folke/which-key.nvim",
-  -- lua/meowvim/keymaps.lua requires which-key while init.lua runs, so VeryLazy would
+  -- lua/meowvim/keymaps/init.lua requires which-key while init.lua runs, so VeryLazy would
   -- never apply.
   lazy = false,
   config = function()

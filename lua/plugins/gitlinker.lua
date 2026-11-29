@@ -8,6 +8,6 @@ return {
   "linrongbin16/gitlinker.nvim",
   cmd = { "GitLink" },
   -- gitlinker v6 has no `mappings` or nested `opts` keys; the keymaps live in
-  -- lua/meowvim/keymaps.lua and drive the :GitLink command.
+  -- lua/meowvim/keymaps/git.lua and drive the :GitLink command.
   opts = {},
 }

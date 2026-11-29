@@ -9,7 +9,7 @@ return {
   version = "*",
   event = "BufReadPost",
   opts = {
-    -- Conflict actions are bound under <leader>gx in lua/meowvim/keymaps.lua.
+    -- Conflict actions are bound under <leader>gx in lua/meowvim/keymaps/git.lua.
     default_mappings = false,
     -- The plugin's own switch calls vim.diagnostic.disable(), which Neovim 0.12
     -- removed, so the autocmds below do the same job with the current API.
