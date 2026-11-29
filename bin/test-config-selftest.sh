@@ -6,8 +6,9 @@
 # Checks that the tests in bin/test-config.sh fail when they should: that
 # test_user_config validates the file the configuration loads and lists its
 # errors, that test_plugins_load names a broken plugin, that
-# test_keymap_conflicts fails when it prints no result, and that the schema unit
-# tests fail when the schema changes. It runs Neovim against
+# test_keymap_conflicts fails when it prints no result, that test_lsp_config and
+# test_nvim_starts fail on a wired-wrong server and a startup error, and that
+# the schema unit tests fail when the schema changes. It runs Neovim against
 # a scratch XDG_CONFIG_HOME, so no real user setting is read or changed.
 
 here="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
@@ -77,7 +78,7 @@ check() {
 inject_lua() {
     local lua="$1"
     shift
-    nvim() { command nvim --headless "+lua $lua" "${@:2}"; }
+    nvim() { command env -u CI -u DOCKER nvim --headless "+lua $lua" "${@:2}"; }
     "$@"
 }
 
@@ -95,6 +96,20 @@ schema_mutant() {
         return 99
     fi
     NVIM_CONFIG="$dir" test_config_schema
+}
+
+# error_code COMMAND...
+# Runs COMMAND with a `nvim` that prints an error code and exits 0.
+error_code() {
+    nvim() { echo "E5108: boom"; }
+    "$@"
+}
+
+# exit_status COMMAND...
+# Runs COMMAND with a `nvim` that prints nothing and exits 3.
+exit_status() {
+    nvim() { return 3; }
+    "$@"
 }
 
 # no_result COMMAND...
@@ -135,6 +150,21 @@ expect "the schema unit tests pass on the tree" \
 expect "the schema unit tests fail when a schema bound changes" \
     1 "editor.tabstop: must be <= 8" \
     schema_mutant
+expect "a healthy configuration passes the LSP check" \
+    0 "LSP config is valid" \
+    test_lsp_config
+expect "a server enabled without its binary fails the LSP check" \
+    1 "is enabled without its binary" \
+    inject_lua "vim.fn.executable = function() return 0 end; vim.lsp.is_enabled = function() return true end" test_lsp_config
+expect "a server with its binary but not enabled fails the LSP check" \
+    1 "is installed but not enabled" \
+    inject_lua "vim.fn.executable = function() return 1 end; vim.lsp.is_enabled = function() return false end" test_lsp_config
+expect "startup output with an error code fails the start check" \
+    1 "Neovim failed to start cleanly" \
+    error_code test_nvim_starts
+expect "a failing exit status fails the start check" \
+    1 "exit status 3" \
+    exit_status test_nvim_starts
 expect "a keymap check that prints no result fails" \
     1 "Keymap conflict check printed no result" \
     no_result test_keymap_conflicts

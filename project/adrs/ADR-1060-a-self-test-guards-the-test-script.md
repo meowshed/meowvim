@@ -13,9 +13,9 @@ supersedes: []
 
 ## Decision
 
-`bin/test-config-selftest.sh` sources `bin/test-config.sh` and runs its checks against a scratch config home with an empty `HOME`. Each case breaks one condition and expects the check to fail with the named message: an invalid user config, a plugin missing from disk, a startup plugin that didn't load, a failed lazy.nvim task, a keymap check that prints no result, and the schema unit tests on a schema whose bound has moved. It runs in CI and as `mise run selftest`, and `mise run test` runs it first. (from bin/test-config-selftest.sh; pull requests #88 and #89, high)
+`bin/test-config-selftest.sh` sources `bin/test-config.sh` and runs its checks against a scratch config home with an empty `HOME`. Each case breaks one condition and expects the check to fail with the named message: an invalid user config, a plugin missing from disk, a startup plugin that didn't load, a failed lazy.nvim task, a language server enabled without its binary or installed but not enabled, a startup that prints an error code or exits non-zero, a keymap check that prints no result, and the schema unit tests on a schema whose bound has moved. It runs in CI and as `mise run selftest`, and `mise run test` runs it first. (from bin/test-config-selftest.sh; pull requests #88 and #89, high)
 
-Once this is accepted, a check that stops being able to fail fails the self-test. The self-test doesn't cover `test_lsp_config`, `test_nvim_starts`, the parser count or the Lua syntax pass.
+Once this is accepted, a check that stops being able to fail fails the self-test. The self-test doesn't cover the parser count, the health check, the docs check or the Lua syntax pass.
 
 ## Why
 
