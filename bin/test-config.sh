@@ -46,14 +46,19 @@ log_test() {
 # Test: Neovim starts without errors
 test_nvim_starts() {
     log_test "Testing if Neovim starts without errors..."
-    
-    if nvim --headless "+lua print('test')" +qa 2>&1 | grep -qi "error"; then
-        log_error "Neovim failed to start cleanly"
+
+    # A startup error prints "E5108: Error executing lua ..." and may leave the
+    # exit status at 0, so read both the status and the output.
+    local output status=0
+    output=$(nvim --headless "+lua print('test')" +qa 2>&1) || status=$?
+
+    if [ "$status" -ne 0 ] || echo "$output" | grep -qE "(^|[^A-Za-z0-9])E[0-9]{2,4}:|[Ee]rror"; then
+        log_error "Neovim failed to start cleanly: ${output:-exit status $status}"
         return 1
-    else
-        log_success "Neovim starts successfully"
-        return 0
     fi
+
+    log_success "Neovim starts successfully"
+    return 0
 }
 
 # Test: Config system loads
@@ -196,16 +201,47 @@ end
 # Test: LSP config is valid
 test_lsp_config() {
     log_test "Testing LSP configuration..."
-    
-    local output=$(nvim --headless "+lua local ok = pcall(require, 'lspconfig'); print(ok and 'OK' or 'FAIL')" +qa 2>&1)
-    
-    if echo "$output" | grep -q "OK"; then
+
+    # lspconfig has to supply a command for each server, and outside CI each
+    # server whose binary is on PATH has to be enabled, and no other one. CI
+    # skips the server setup (lua/plugins/nvim-lspconfig.lua), so there only the
+    # commands are checked.
+    local lua_script='
+if not pcall(require, "lspconfig") then
+  io.write("\nMEOWVIM_LSP_FAIL lspconfig fails to load\n")
+  return
+end
+local in_ci = vim.env.CI or vim.env.DOCKER or vim.fn.filereadable("/.dockerenv") == 1
+local problems = {}
+for _, name in ipairs({ "lua_ls", "gopls", "pyright", "bashls" }) do
+  local config = vim.lsp.config[name]
+  if not (config and type(config.cmd) == "table") then
+    table.insert(problems, name .. " has no command from lspconfig")
+  elseif not in_ci then
+    local present = vim.fn.executable(config.cmd[1]) == 1
+    if present ~= vim.lsp.is_enabled(name) then
+      table.insert(problems, name .. (present and " is installed but not enabled" or " is enabled without its binary"))
+    end
+  end
+end
+if #problems > 0 then
+  io.write("\nMEOWVIM_LSP_FAIL " .. table.concat(problems, ", ") .. "\n")
+else
+  io.write("\nMEOWVIM_LSP_OK\n")
+end
+'
+    local output
+    output=$(nvim --headless "+lua $lua_script" +qa 2>&1)
+
+    if echo "$output" | grep -q "^MEOWVIM_LSP_OK"; then
         log_success "LSP config is valid"
         return 0
-    else
-        log_error "LSP config failed to load"
-        return 1
     fi
+
+    local problems
+    problems=$(echo "$output" | sed -n 's/^MEOWVIM_LSP_FAIL //p')
+    log_error "LSP config failed: ${problems:-$output}"
+    return 1
 }
 
 # Test: Treesitter parsers installed
