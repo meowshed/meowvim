@@ -3,9 +3,11 @@
 # Copyright (c) 2025 Andrew Vasilyev < me@retran.me >
 
 # Meowvim test-script self-test
-# Checks that test_user_config in bin/test-config.sh validates the file the
-# configuration loads and lists the errors it finds. It runs Neovim against a
-# scratch XDG_CONFIG_HOME, so no real user setting is read or changed.
+# Checks that the tests in bin/test-config.sh fail when they should: that
+# test_user_config validates the file the configuration loads and lists its
+# errors, that test_plugins_load names a broken plugin, and that
+# test_keymap_conflicts fails when it prints no result. It runs Neovim against
+# a scratch XDG_CONFIG_HOME, so no real user setting is read or changed.
 
 here="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 repo="$(cd "$here/.." && pwd)"
@@ -33,11 +35,28 @@ export XDG_CACHE_HOME="$scratch/cache"
 
 failures=0
 
+# expect NAME WANT_STATUS WANT_TEXT COMMAND...
+# Runs COMMAND and passes when it exits WANT_STATUS and prints WANT_TEXT.
+expect() {
+    local name="$1" want_status="$2" want_text="$3"
+    shift 3
+    local output status=0
+
+    output="$("$@" 2>&1)" || status=$?
+
+    if [ "$status" -eq "$want_status" ] && echo "$output" | grep -qF "$want_text"; then
+        echo "ok   $name"
+    else
+        echo "FAIL $name: wanted status $want_status and \"$want_text\", got status $status:"
+        echo "$output" | sed 's/^/     /'
+        failures=$((failures + 1))
+    fi
+}
+
 # check NAME WANT_STATUS WANT_TEXT CONFIG
 # CONFIG is the text of $XDG_CONFIG_HOME/meowvim/config.lua; empty means no file.
 check() {
     local name="$1" want_status="$2" want_text="$3" body="$4"
-    local output status=0
 
     # Neovim caches a loaded config under XDG_STATE_HOME, so a case that
     # shares the directory would read the previous case's config.
@@ -48,15 +67,24 @@ check() {
         printf '%s\n' "$body" > "$scratch/config/meowvim/config.lua"
     fi
 
-    output="$(test_user_config 2>&1)" || status=$?
+    expect "$name" "$want_status" "$want_text" test_user_config
+}
 
-    if [ "$status" -eq "$want_status" ] && echo "$output" | grep -qF "$want_text"; then
-        echo "ok   $name"
-    else
-        echo "FAIL $name: wanted status $want_status and \"$want_text\", got status $status:"
-        echo "$output" | sed 's/^/     /'
-        failures=$((failures + 1))
-    fi
+# inject_lua LUA COMMAND...
+# Runs COMMAND with every `nvim` call running LUA after startup, to break one
+# plugin's state in memory without touching what is installed.
+inject_lua() {
+    local lua="$1"
+    shift
+    nvim() { command nvim --headless "+lua $lua" "${@:2}"; }
+    "$@"
+}
+
+# no_result COMMAND...
+# Runs COMMAND with a `nvim` that prints an error and no result.
+no_result() {
+    nvim() { echo "E5108: boom"; }
+    "$@"
 }
 
 check "an invalid config under XDG_CONFIG_HOME fails and lists its errors" \
@@ -69,6 +97,24 @@ check "a valid config under XDG_CONFIG_HOME passes" \
 check "no config passes" \
     0 "User config validates successfully" \
     ''
+
+
+plugins="require('lazy.core.config').plugins"
+expect "a healthy configuration passes the plugin check" \
+    0 "plugins," \
+    test_plugins_load
+expect "a plugin missing from disk fails the plugin check" \
+    1 "flash.nvim (not installed)" \
+    inject_lua "$plugins['flash.nvim']._.installed = false" test_plugins_load
+expect "a startup plugin that didn't load fails the plugin check" \
+    1 "snacks.nvim (not loaded at startup)" \
+    inject_lua "$plugins['snacks.nvim']._.loaded = nil" test_plugins_load
+expect "a plugin whose task failed fails the plugin check" \
+    1 "gitsigns.nvim (task update failed)" \
+    inject_lua "$plugins['gitsigns.nvim']._.tasks = { { type = 'update', error = true } }" test_plugins_load
+expect "a keymap check that prints no result fails" \
+    1 "Keymap conflict check printed no result" \
+    no_result test_keymap_conflicts
 
 if [ "$failures" -ne 0 ]; then
     exit 1
