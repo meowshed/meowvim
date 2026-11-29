@@ -3,7 +3,6 @@
 
 # User configuration files (these should not be in version control)
 # Users create their own at ~/.config/meowvim/
-lua/config/custom.lua
 
 # Plugin data and cache
 plugin/

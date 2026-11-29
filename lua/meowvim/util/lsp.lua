@@ -1,7 +1,7 @@
 -- SPDX-License-Identifier: MIT
 -- Copyright (c) 2025 Andrew Vasilyev < me@retran.me >
 
--- @file: lua/utils/lsp.lua
+-- @file: lua/meowvim/util/lsp.lua
 -- @brief: Capability checks used to pick between an LSP path and a fallback.
 --
 -- Language servers are installed per project here, so a buffer may have no

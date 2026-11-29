@@ -63,7 +63,7 @@ local function build_opts()
   local winbar_section = show_winbar and { lualine_c = { { "filename", path = 1 } } } or {}
 
   return {
-    -- globalstatus follows 'laststatus', which lua/config/options.lua sets to 3.
+    -- globalstatus follows 'laststatus', which lua/meowvim/options.lua sets to 3.
     options = {
       icons_enabled = icons_enabled,
       component_separators = { left = "|", right = "|" },

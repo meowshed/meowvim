@@ -32,7 +32,7 @@ return {
         -- auto-opens on UIEnter (before VimEnter), so it must be gated here
         -- statically rather than closed afterwards.
         enabled = startup_dashboard and not (function()
-          local ok, session = pcall(require, "utils.session")
+          local ok, session = pcall(require, "meowvim.util.session")
           return ok and session.should_auto_restore()
         end)(),
         width = 52,
@@ -138,7 +138,7 @@ return {
               end
 
               local dir = item.file
-              local session_utils = require("utils.session")
+              local session_utils = require("meowvim.util.session")
 
               session_utils.save()
 

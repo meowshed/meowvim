@@ -1,7 +1,7 @@
 -- SPDX-License-Identifier: MIT
 -- Copyright (c) 2025 Andrew Vasilyev < me@retran.me >
 
--- @file: lua/config/keymaps.lua
+-- @file: lua/meowvim/keymaps.lua
 -- @brief: Neovim key mapping configurations and shortcuts.
 
 local M = {}
@@ -19,7 +19,7 @@ local snacks = setmetatable({}, {
   end,
 })
 
-local toggles = require("utils.toggles")
+local toggles = require("meowvim.util.toggles")
 
 local ICON_EXACT = {
   ["Add Comment"] = "󰆈",
@@ -298,7 +298,7 @@ local function glance_action(action_type)
     end
 
     local spec = GLANCE_METHODS[action_type]
-    require("utils.lsp").require_capability(spec.method, function()
+    require("meowvim.util.lsp").require_capability(spec.method, function()
       glance.open(action_type)
     end, spec.what)
   end
@@ -659,7 +659,7 @@ function M.setup()
       {
         "<leader>nD",
         function()
-          require("utils.lsp").require_capability("textDocument/declaration", function()
+          require("meowvim.util.lsp").require_capability("textDocument/declaration", function()
             snacks.picker.lsp_declarations()
           end, "go to declaration")
         end,
@@ -669,7 +669,7 @@ function M.setup()
       {
         "<leader>ns",
         function()
-          require("utils.lsp").with_fallback("textDocument/documentSymbol", function()
+          require("meowvim.util.lsp").with_fallback("textDocument/documentSymbol", function()
             snacks.picker.lsp_symbols()
           end, function()
             snacks.picker.treesitter()
@@ -680,7 +680,7 @@ function M.setup()
       {
         "<leader>nS",
         function()
-          require("utils.lsp").with_fallback("workspace/symbol", function()
+          require("meowvim.util.lsp").with_fallback("workspace/symbol", function()
             snacks.picker.lsp_workspace_symbols()
           end, function()
             snacks.picker.grep()

@@ -48,7 +48,7 @@ return {
     end,
   },
   init = function()
-    local toggles = require("utils.toggles")
+    local toggles = require("meowvim.util.toggles")
     toggles.ensure("disable_autosave")
 
     vim.api.nvim_create_user_command("AutoSaveDisable", function(args)

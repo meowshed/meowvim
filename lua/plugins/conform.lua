@@ -151,7 +151,7 @@ return {
   end,
 
   init = function()
-    local toggles = require("utils.toggles")
+    local toggles = require("meowvim.util.toggles")
     toggles.ensure("disable_autoformat")
     vim.o.formatexpr = "v:lua.require'conform'.formatexpr()"
 

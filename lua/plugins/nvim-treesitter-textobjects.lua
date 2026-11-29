@@ -85,6 +85,6 @@ return {
       move.goto_previous_end("@class.outer", "textobjects")
     end, { desc = "Previous class end" })
 
-    -- <leader>S swaps live in lua/config/keymaps.lua so which-key picks them up.
+    -- <leader>S swaps live in lua/meowvim/keymaps.lua so which-key picks them up.
   end,
 }
