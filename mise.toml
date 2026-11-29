@@ -1,13 +1,17 @@
 [tools]
+# Versions are exact, so a new release of a tool can't change what the checks
+# do on a commit nobody touched. A prefix such as "5.1" accepts every patch
+# release of the same API. Raise a version in its own commit, with the checks.
+
 # Lua runtime (Lua 5.1 API = LuaJIT compat, provides luac for syntax checks)
 lua = "5.1"
 # LSP server for editing .lua files
-lua-language-server = "latest"
+lua-language-server = "3.18.2"
 # Formatter (config: .stylua.toml)
-stylua = "latest"
+stylua = "2.5.2"
 # Linter: luacheck (config: .luacheckrc) comes from `luarocks install luacheck`,
 # because lunarmodules ships no macOS binary for mise to fetch.
 # Tree-sitter CLI (grammar development)
-tree-sitter = "latest"
+tree-sitter = "0.27.2"
 # AI coding assistant
-opencode = "latest"
+opencode = "2.4.2"
