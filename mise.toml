@@ -21,15 +21,15 @@ opencode = "2.4.2"
 
 [tasks.format]
 description = "Check the Lua formatting"
-run = "stylua --check lua/ init.lua"
+run = "stylua --check lua/ init.lua tests/ bin/"
 
 [tasks.fmt]
 description = "Rewrite the Lua files with stylua"
-run = "stylua lua/ init.lua"
+run = "stylua lua/ init.lua tests/ bin/"
 
 [tasks.lint]
 description = "Lint the Lua files with luacheck"
-run = "luacheck lua/ init.lua"
+run = "luacheck lua/ init.lua tests/ bin/"
 
 [tasks.test]
 description = "Run the self-test, then the config tests against $NVIM_CONFIG (default ~/.config/nvim)"

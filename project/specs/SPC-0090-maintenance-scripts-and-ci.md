@@ -33,8 +33,8 @@ It must do the following, as the requirements in force state:
 - The documentation must describe what the code does. (REQ-0820; broken now, BUG-0170, BUG-0180, BUG-0190, BUG-0200)
 - The documentation must not use marketing language. (REQ-0830)
 - The documentation must say where the mappings that aren't in `lua/meowvim/keymaps/` are declared. (REQ-0840)
-- Every Lua file under `lua/` and `init.lua` must pass `stylua --check` with the settings in `.stylua.toml`. (REQ-0900)
-- `luacheck lua/ init.lua` must report no warnings with the settings in `.luacheckrc`. (REQ-0910)
+- Every Lua file under `lua/`, `tests/` and `bin/`, and `init.lua`, must pass `stylua --check` with the settings in `.stylua.toml`. (REQ-0900)
+- `luacheck lua/ init.lua tests/ bin/` must report no warnings with the settings in `.luacheckrc`. (REQ-0910)
 - Every Lua and shell file must open with the `SPDX-License-Identifier: MIT` line and the copyright line. (REQ-0920)
 - `bin/test-config.sh` must pass on Ubuntu and macOS with both stable and nightly Neovim. (REQ-0930)
 - The lint check must run on macOS as well as on Linux. (REQ-0940)
@@ -73,13 +73,12 @@ What it does now:
 - The test script checks, in order: a clean start, the config module, the schema unit tests, the user config the configuration loads (listing the validation errors), the plugins (each installed, none with a failed task, each startup plugin loaded), the language-server wiring, installed parsers, the health report, keymap conflicts (a missing result fails), the docs check and a Lua syntax pass (from bin/test-config.sh, high).
 - The docs check reads eight documents and checks every `<leader>` mapping and `:Command` they name against the running configuration, then checks that every user command has a tag in `doc/meowvim.txt` (from bin/check-docs.lua:16-25, 92-143, high).
 - The update script saves `lazy-lock.json` as a restore point, runs `Lazy! sync`, checks the health report for the cross marker and prunes old restore points (from bin/update-meowvim.sh:33-108, 120-162, high).
-- CI's lint job installs stylua and Lua from `mise.toml` at a pinned mise version, builds luacheck 1.2.0 with luarocks, then runs `stylua --check lua/ init.lua`, a check that stylua parses a LuaJIT literal, and `luacheck lua/ init.lua`, on Ubuntu and macOS (from .github/workflows/ci.yml, high).
+- CI's lint job installs stylua and Lua from `mise.toml` at a pinned mise version, builds luacheck 1.2.0 with luarocks, then runs `stylua --check lua/ init.lua tests/ bin/`, a check that stylua parses a LuaJIT literal, and `luacheck lua/ init.lua tests/ bin/`, on Ubuntu and macOS (from .github/workflows/ci.yml, high).
 - CI's test job installs the tree-sitter CLI from `mise.toml`, ripgrep and fd, links the checkout to `~/.config/nvim`, writes a pinned user config, restores the plugins with `Lazy! restore`, fails when that changes `lazy-lock.json`, then runs the test script and the self-test; every action is pinned to a commit, the token is read-only and a newer push cancels an older run (from .github/workflows/ci.yml, high).
 
 ## Failure paths
 
 - The docs check reads its documents by relative path, so it works only from the repository root (from bin/test-config.sh:205 and bin/check-docs.lua:17-27, medium).
 - Whether `nvim --headless "+Lazy! sync" +qa` exits non-zero on a failed sync isn't established, so the update script's rollback-on-failure branch may never run (from bin/update-meowvim.sh:75-79, 145-149, low).
-- CI doesn't format or lint `bin/check-docs.lua` (from .github/workflows/ci.yml, high).
 - The self-test covers the start, user-config, plugin, LSP, keymap and schema checks only; the parser count, the health check, the docs check and the Lua syntax pass have no case (from bin/test-config-selftest.sh, high).
 - In CI, `test_lsp_config` checks only that lspconfig supplies a command for lua_ls, gopls, pyright and bashls, because CI skips the language-server setup; elsewhere it also checks that each of them is enabled exactly when its binary is on PATH (from lua/plugins/nvim-lspconfig.lua, bin/test-config.sh, high).

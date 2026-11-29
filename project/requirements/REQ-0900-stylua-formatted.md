@@ -13,6 +13,6 @@ verification: static
 
 # REQ-0900
 
-Every Lua file under `lua/` and `init.lua` MUST pass `stylua --check` with the settings in `.stylua.toml`.
+Every Lua file under `lua/`, `tests/` and `bin/`, and `init.lua`, MUST pass `stylua --check` with the settings in `.stylua.toml`.
 
 (from CLAUDE.md:26-31; .github/workflows/ci.yml:24, high)
