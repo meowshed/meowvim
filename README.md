@@ -123,11 +123,13 @@ point.
 
 Open an issue with steps to reproduce, or send a pull request. `stylua` formats
 the Lua, `luacheck` lints it, and `bin/test-config.sh` runs the same checks CI
-runs. `mise install` fetches stylua and Lua 5.1, and `luarocks install luacheck`
-then adds luacheck, which has no macOS release for mise to fetch. One of those
-checks reads every mapping and command named in the documentation and fails if
-one no longer exists, so a rename has to reach the docs before it lands. Keep
-the cat puns tasteful and the Lua tidy.
+runs. `mise install` fetches stylua, Lua 5.1, lua-language-server, tree-sitter
+and opencode at the versions `mise.toml` pins, and `luarocks install luacheck`
+then adds luacheck, which has no macOS release for mise to fetch.
+`mise run check` runs the format, lint, test and self-test tasks together. One
+of those checks reads every mapping and command named in the documentation and
+fails if one no longer exists, so a rename has to reach the docs before it
+lands. Keep the cat puns tasteful and the Lua tidy.
 
 ## License
 
