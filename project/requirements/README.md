@@ -2,7 +2,7 @@
 
 <!-- meow-flow index -->
 
-176 requirements in all: 116 approved, 21 rejected, 1 superseded, 38 withdrawn.
+179 requirements in all: 116 approved, 3 draft, 21 rejected, 1 superseded, 38 withdrawn.
 
 | Identifier | What it requires | Status |
 | --- | --- | --- |
@@ -156,6 +156,9 @@
 | [REQ-0988](REQ-0988-formatter-parses-luajit.md) | The formatter MUST parse the Lua dialect Neovim runs, LuaJIT. | approved |
 | [REQ-0990](REQ-0990-harness-files-tracked.md) | The repository MUST keep `CLAUDE.md` and `.meowpaw/profile.toml` in version control. | approved |
 | [REQ-0995](REQ-0995-no-agent-configuration.md) | The repository MUST NOT carry configuration for an AI agent. | withdrawn |
+| [REQ-0997](REQ-0997-ci-runs-on-pinned-versions.md) | CI MUST run on the versions the repository pins: the tools in `mise.toml`, the plugin commits in `lazy-lock.json` and each action by commit. | draft |
+| [REQ-0998](REQ-0998-restore-leaves-the-lock-unchanged.md) | Starting the configuration on a machine with no plugins and restoring them MUST leave `lazy-lock.json` unchanged. | draft |
+| [REQ-0999](REQ-0999-a-test-fails-when-its-condition-breaks.md) | Each check in `bin/test-config.sh` MUST fail when the condition it names is broken. | draft |
 | [REQ-1000](REQ-1000-startup-trends-with-any-history.md) | `:StartupTrends` MUST show the recorded startups whenever at least one is recorded. | approved |
 | [REQ-1010](REQ-1010-health-passes-supported-versions.md) | The health check MUST pass the version check on every Neovim release at or above 0.12. | approved |
 | [REQ-1020](REQ-1020-health-names-installed-plugins.md) | The health check MUST name only plugins the configuration installs. | approved |
@@ -191,7 +194,7 @@ By topic:
 - git: REQ-1100, REQ-1110
 - keymaps: REQ-0500, REQ-0510, REQ-0520, REQ-0530, REQ-0540, REQ-0550, REQ-0560, REQ-0570, REQ-0580, REQ-0590, REQ-0591, REQ-0592, REQ-0593
 - platform: REQ-0100, REQ-0101, REQ-0105, REQ-0106, REQ-0107, REQ-0110, REQ-0111, REQ-0112, REQ-0113, REQ-0114, REQ-0115, REQ-0116, REQ-0120, REQ-0130, REQ-0140, REQ-0150, REQ-0160, REQ-0170, REQ-0180, REQ-0190, REQ-0195
-- repo: REQ-0876, REQ-0900, REQ-0910, REQ-0920, REQ-0921, REQ-0922, REQ-0923, REQ-0924, REQ-0925, REQ-0926, REQ-0927, REQ-0928, REQ-0929, REQ-0930, REQ-0940, REQ-0950, REQ-0960, REQ-0970, REQ-0980, REQ-0985, REQ-0986, REQ-0987, REQ-0988, REQ-0990, REQ-0995
+- repo: REQ-0876, REQ-0900, REQ-0910, REQ-0920, REQ-0921, REQ-0922, REQ-0923, REQ-0924, REQ-0925, REQ-0926, REQ-0927, REQ-0928, REQ-0929, REQ-0930, REQ-0940, REQ-0950, REQ-0960, REQ-0970, REQ-0980, REQ-0985, REQ-0986, REQ-0987, REQ-0988, REQ-0990, REQ-0995, REQ-0997, REQ-0998, REQ-0999
 - review: REQ-1200, REQ-1202, REQ-1204, REQ-1206, REQ-1208, REQ-1210, REQ-1212, REQ-1214, REQ-1216, REQ-1218, REQ-1220, REQ-1222, REQ-1224, REQ-1226, REQ-1228, REQ-1230, REQ-1232, REQ-1234, REQ-1236, REQ-1238, REQ-1240
 - settings: REQ-0300, REQ-0310, REQ-0320, REQ-0330, REQ-0340, REQ-0350, REQ-0355, REQ-0356, REQ-0357, REQ-0358, REQ-0359, REQ-0360, REQ-0370, REQ-0380, REQ-0390, REQ-0395
 - themes: REQ-0400, REQ-0410, REQ-0420, REQ-0430, REQ-0440, REQ-0445, REQ-0446
