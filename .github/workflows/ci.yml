@@ -6,20 +6,31 @@ on:
   pull_request:
     branches: [main]
 
+# The jobs only read the repository, so the token gets no more than that.
+permissions:
+  contents: read
+
+# A newer push to the same branch makes the older run's result worthless.
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+# Actions are pinned to a commit, because a tag can be moved after review.
 # The tools come from mise.toml, so CI runs the versions the repository pins.
 jobs:
   lint:
     name: Lint on ${{ matrix.os }}
     runs-on: ${{ matrix.os }}
+    timeout-minutes: 15
     strategy:
       fail-fast: false
       matrix:
         os: [ubuntu-latest, macos-latest]
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
       - name: Install stylua and Lua
-        uses: jdx/mise-action@v5.4.0
+        uses: jdx/mise-action@3277a0f272901982804abc53abd93520db809be4 # v5.4.0
         with:
           version: 2026.11.14
           install_args: stylua lua
@@ -38,16 +49,17 @@ jobs:
   test:
     name: Test on ${{ matrix.os }} with Neovim ${{ matrix.nvim-version }}
     runs-on: ${{ matrix.os }}
+    timeout-minutes: 30
     strategy:
       fail-fast: false
       matrix:
         os: [ubuntu-latest, macos-latest]
         nvim-version: [stable, nightly]
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
       - name: Install Neovim
-        uses: rhysd/action-setup-vim@v1
+        uses: rhysd/action-setup-vim@febef33995d6649302e9d88dda81e071b68f16a7 # v1.6.1
         with:
           neovim: true
           version: ${{ matrix.nvim-version }}
@@ -55,7 +67,7 @@ jobs:
       # nvim-treesitter builds its parsers with the tree-sitter CLI, so the CLI
       # comes from mise on both runners and every parser build sees one version.
       - name: Install the tree-sitter CLI
-        uses: jdx/mise-action@v5.4.0
+        uses: jdx/mise-action@3277a0f272901982804abc53abd93520db809be4 # v5.4.0
         with:
           version: 2026.11.14
           install_args: tree-sitter
@@ -95,7 +107,7 @@ jobs:
       # The cache holds only clones; `Lazy! restore` below moves every plugin to
       # the commit in lazy-lock.json, so a stale cache can't change what runs.
       - name: Cache the plugins
-        uses: actions/cache@v4
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
           path: ~/.local/share/nvim/lazy
           key: plugins-${{ runner.os }}-${{ matrix.nvim-version }}-${{ hashFiles('lazy-lock.json') }}
