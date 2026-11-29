@@ -89,6 +89,21 @@ test_health_checks() {
     fi
 }
 
+# Test: the config schema and its defaults agree (unit tests, no plugins needed)
+test_config_schema() {
+    log_test "Running the config schema unit tests..."
+
+    local output
+    if output=$(cd "$NVIM_CONFIG" && nvim -l tests/config_schema_test.lua 2>&1); then
+        log_success "Schema unit tests pass"
+        return 0
+    fi
+
+    log_error "Schema unit tests failed:"
+    echo "$output" | grep -v "^ok "
+    return 1
+}
+
 # Test: User config validates
 test_user_config() {
     log_test "Validating user config..."
@@ -314,6 +329,7 @@ main() {
     # Run tests
     test_nvim_starts || true
     test_config_loads || true
+    test_config_schema || true
     test_user_config || true
     test_plugins_load || true
     test_lsp_config || true
