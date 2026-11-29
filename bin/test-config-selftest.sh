@@ -19,7 +19,7 @@ scratch="$(mktemp -d)"
 trap 'rm -rf "$scratch" "$TEST_OUTPUT"' EXIT
 
 # The plugins stay where they are installed; only the config moves.
-real_data="$(nvim --headless -c 'lua io.write(vim.fn.stdpath("data"))' -c q 2>&1)"
+real_data="$(nvim --headless --clean -c 'lua io.write(vim.fn.stdpath("data"))' -c q 2>&1)"
 mkdir -p "$scratch/config" "$scratch/data" "$scratch/state" "$scratch/cache"
 ln -s "$repo" "$scratch/config/nvim"
 ln -s "$real_data" "$scratch/data/nvim"
