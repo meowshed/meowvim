@@ -5,8 +5,9 @@
 # Meowvim test-script self-test
 # Checks that the tests in bin/test-config.sh fail when they should: that
 # test_user_config validates the file the configuration loads and lists its
-# errors, that test_plugins_load names a broken plugin, and that
-# test_keymap_conflicts fails when it prints no result. It runs Neovim against
+# errors, that test_plugins_load names a broken plugin, that
+# test_keymap_conflicts fails when it prints no result, and that the schema unit
+# tests fail when the schema changes. It runs Neovim against
 # a scratch XDG_CONFIG_HOME, so no real user setting is read or changed.
 
 here="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
@@ -80,6 +81,22 @@ inject_lua() {
     "$@"
 }
 
+# schema_mutant
+# Runs the schema unit tests on a copy whose tabstop maximum is raised to 9.
+schema_mutant() {
+    local dir="$scratch/mutant"
+    rm -rf "$dir"
+    mkdir -p "$dir"
+    cp -R "$repo/lua" "$repo/tests" "$dir/"
+    sed -i.bak 's/tabstop = { type = "number", default = 2, min = 1, max = 8 }/tabstop = { type = "number", default = 2, min = 1, max = 9 }/' \
+        "$dir/lua/meowvim/config/schema.lua"
+    if cmp -s "$dir/lua/meowvim/config/schema.lua" "$repo/lua/meowvim/config/schema.lua"; then
+        echo "the mutation changed nothing"
+        return 99
+    fi
+    NVIM_CONFIG="$dir" test_config_schema
+}
+
 # no_result COMMAND...
 # Runs COMMAND with a `nvim` that prints an error and no result.
 no_result() {
@@ -112,6 +129,12 @@ expect "a startup plugin that didn't load fails the plugin check" \
 expect "a plugin whose task failed fails the plugin check" \
     1 "gitsigns.nvim (task update failed)" \
     inject_lua "$plugins['gitsigns.nvim']._.tasks = { { type = 'update', error = true } }" test_plugins_load
+expect "the schema unit tests pass on the tree" \
+    0 "Schema unit tests pass" \
+    test_config_schema
+expect "the schema unit tests fail when a schema bound changes" \
+    1 "editor.tabstop: must be <= 8" \
+    schema_mutant
 expect "a keymap check that prints no result fails" \
     1 "Keymap conflict check printed no result" \
     no_result test_keymap_conflicts
