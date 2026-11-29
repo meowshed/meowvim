@@ -129,16 +129,53 @@ end
 # Test: All plugins load
 test_plugins_load() {
     log_test "Testing plugin loading..."
-    
-    local output=$(nvim --headless "+lua local lazy = require('lazy'); local stats = lazy.stats(); print('Loaded:' .. stats.loaded .. '/' .. stats.count)" +qa 2>&1)
-    
-    if echo "$output" | grep -q "Loaded:"; then
-        log_success "Plugins loaded: $(echo "$output" | grep -o 'Loaded:[0-9]*/[0-9]*' | tail -1)"
-        return 0
+
+    # A plugin is a problem when it is missing from disk, when one of its
+    # lazy.nvim tasks failed, or when it is meant to load at startup and
+    # didn't. A plugin whose `cond` is false is skipped on purpose.
+    local lua_script='
+local lazy = require("lazy")
+local problems = {}
+for _, plugin in ipairs(lazy.plugins()) do
+  if plugin._.cond ~= false then
+    local why
+    if not plugin._.installed then
+      why = "not installed"
+    elseif plugin.lazy == false and not plugin._.loaded then
+      why = "not loaded at startup"
     else
-        log_error "Failed to check plugin status"
-        return 1
+      for _, task in ipairs(plugin._.tasks or {}) do
+        if task.error then
+          why = "task " .. task.type .. " failed"
+        end
+      end
+    end
+    if why then
+      table.insert(problems, plugin.name .. " (" .. why .. ")")
+    end
+  end
+end
+local stats = lazy.stats()
+if stats.count == 0 then
+  io.write("\nMEOWVIM_PLUGINS_FAIL no plugin specs found\n")
+elseif #problems > 0 then
+  io.write("\nMEOWVIM_PLUGINS_FAIL " .. table.concat(problems, ", ") .. "\n")
+else
+  io.write(string.format("\nMEOWVIM_PLUGINS_OK %d plugins, %d loaded at startup\n", stats.count, stats.loaded))
+end
+'
+    local output
+    output=$(nvim --headless "+lua $lua_script" +qa 2>&1)
+
+    if echo "$output" | grep -q "^MEOWVIM_PLUGINS_OK"; then
+        log_success "$(echo "$output" | sed -n 's/^MEOWVIM_PLUGINS_OK //p')"
+        return 0
     fi
+
+    local problems
+    problems=$(echo "$output" | sed -n 's/^MEOWVIM_PLUGINS_FAIL //p')
+    log_error "Plugin check failed: ${problems:-$output}"
+    return 1
 }
 
 # Test: LSP config is valid
@@ -207,8 +244,8 @@ end
         echo "$output" | grep -v "^Found" | head -20
         return 1
     else
-        log_info "Keymap conflict check inconclusive (headless output not captured)"
-        return 0
+        log_error "Keymap conflict check printed no result: $output"
+        return 1
     fi
 }
 
