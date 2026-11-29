@@ -6,29 +6,31 @@ on:
   pull_request:
     branches: [main]
 
+# The tools come from mise.toml, so CI runs the versions the repository pins.
 jobs:
   lint:
-    name: Lint
-    runs-on: ubuntu-latest
+    name: Lint on ${{ matrix.os }}
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest]
     steps:
       - uses: actions/checkout@v4
 
-      - name: Install stylua
-        run: |
-          wget -qO stylua.zip https://github.com/JohnnyMorganz/StyLua/releases/latest/download/stylua-linux-x86_64.zip
-          unzip -p stylua.zip stylua > stylua
-          chmod +x stylua
-          sudo mv stylua /usr/local/bin/
+      - name: Install stylua and Lua
+        uses: jdx/mise-action@v5.4.0
+        with:
+          version: 2026.11.14
+          install_args: stylua lua
+
+      # luacheck has no macOS release for mise to fetch (ADR-0240), so both
+      # runners build it with the luarocks that ships with the mise Lua.
+      - name: Install luacheck
+        run: mise exec -- luarocks install luacheck 1.2.0
 
       - name: Check formatting
         run: stylua --check lua/ init.lua
-
-      # The release binary is Linux x86-64 only, which is what this runner is.
-      - name: Install luacheck
-        run: |
-          wget -qO luacheck https://github.com/lunarmodules/luacheck/releases/latest/download/luacheck
-          chmod +x luacheck
-          sudo mv luacheck /usr/local/bin/
 
       - name: Lint
         run: luacheck lua/ init.lua
@@ -44,24 +46,27 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - name: Install Neovim and search tools
+      - name: Install Neovim
         uses: rhysd/action-setup-vim@v1
         with:
           neovim: true
           version: ${{ matrix.nvim-version }}
 
-      # nvim-treesitter builds its parsers with the tree-sitter CLI. The macOS
-      # runner gets it from Homebrew; without it every Linux parser build fails.
-      - name: Install ripgrep, fd and tree-sitter
+      # nvim-treesitter builds its parsers with the tree-sitter CLI, so the CLI
+      # comes from mise on both runners and every parser build sees one version.
+      - name: Install the tree-sitter CLI
+        uses: jdx/mise-action@v5.4.0
+        with:
+          version: 2026.11.14
+          install_args: tree-sitter
+
+      - name: Install ripgrep and fd
         run: |
           if [ "$RUNNER_OS" = "Linux" ]; then
             sudo apt-get update
             sudo apt-get install -y ripgrep fd-find
             mkdir -p "$HOME/.local/bin"
             ln -s "$(command -v fdfind)" "$HOME/.local/bin/fd"
-            wget -qO- https://github.com/tree-sitter/tree-sitter/releases/latest/download/tree-sitter-linux-x64.gz \
-              | gunzip > "$HOME/.local/bin/tree-sitter"
-            chmod +x "$HOME/.local/bin/tree-sitter"
             echo "$HOME/.local/bin" >> "$GITHUB_PATH"
           else
             brew install ripgrep fd
