@@ -26,15 +26,16 @@ and each user keeps their own settings in `~/.config/meowvim/config.lua`.
 <principle name="stylua_formats_every_lua_file">
 Format Lua with `stylua`, using the settings in `.stylua.toml`: 2 spaces,
 120 columns, double quotes and parentheses on every call. CI runs
-`stylua --check lua/ init.lua` and fails the push on any difference, so a
-change formatted by hand fails CI even when the code is correct.
+`stylua --check lua/ init.lua tests/ bin/` and fails the push on any
+difference, so a change formatted by hand fails CI even when the code is
+correct.
 </principle>
 
 <principle name="every_source_file_carries_a_licence_header">
 Open every Lua and shell file with the `SPDX-License-Identifier: MIT` line
-and the copyright line that the other files carry. All 73 tracked Lua and
-shell files have them today, and a file without them has no licence stated
-where a reader meets it.
+and the copyright line that the other files carry. Every tracked Lua and
+shell file has them, and a file without them has no licence stated where a
+reader meets it.
 </principle>
 
 <principle name="the_docs_name_only_what_exists">
@@ -56,9 +57,9 @@ tool loses that one feature without an error at startup.
 
 <gate>
 CI in `.github/workflows/ci.yml` runs two jobs on every push and pull request
-to `main`. The lint job fails when `stylua --check lua/ init.lua` finds a
-formatting difference or `luacheck lua/ init.lua` reports a warning, with the
-settings in `.luacheckrc`. The test job installs the plugins on Ubuntu and macOS
+to `main`. The lint job fails when `stylua --check lua/ init.lua tests/ bin/` finds a
+formatting difference or `luacheck lua/ init.lua tests/ bin/` reports a
+warning, with the settings in `.luacheckrc`. The test job installs the plugins on Ubuntu and macOS
 with stable and nightly Neovim, then runs `bash bin/test-config.sh`, which
 fails on a startup error or on a docs name the configuration doesn't define.
 </gate>

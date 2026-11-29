@@ -13,6 +13,6 @@ verification: static
 
 # REQ-0910
 
-`luacheck lua/ init.lua` MUST report no warnings with the settings in `.luacheckrc`.
+`luacheck lua/ init.lua tests/ bin/` MUST report no warnings with the settings in `.luacheckrc`.
 
 (from CLAUDE.md:59-61; https://github.com/meowshed/meowvim/pull/55, high)

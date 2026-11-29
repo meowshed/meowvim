@@ -48,14 +48,14 @@ jobs:
         run: mise exec -- luarocks install luacheck 1.2.0
 
       - name: Check formatting
-        run: stylua --check lua/ init.lua
+        run: stylua --check lua/ init.lua tests/ bin/
 
       # The formatter must parse LuaJIT, the dialect Neovim runs (REQ-0988).
       - name: Check stylua parses LuaJIT
         run: printf 'local x = 0x1LL\n' | stylua --check -
 
       - name: Lint
-        run: luacheck lua/ init.lua
+        run: luacheck lua/ init.lua tests/ bin/
 
   test:
     name: Test on ${{ matrix.os }} with Neovim ${{ matrix.nvim-version }}

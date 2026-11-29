@@ -137,8 +137,8 @@
 | [REQ-0897](REQ-0897-readme-visuals.md) | The README MUST include screenshots, GIFs or recordings. | withdrawn |
 | [REQ-0898](REQ-0898-install-works-on-windows.md) | The installation MUST work on Windows. | withdrawn |
 | [REQ-0899](REQ-0899-readme-feline-tone.md) | The README MUST keep a playful feline tone. | withdrawn |
-| [REQ-0900](REQ-0900-stylua-formatted.md) | Every Lua file under `lua/` and `init.lua` MUST pass `stylua --check` with the settings in `.stylua.toml`. | approved |
-| [REQ-0910](REQ-0910-luacheck-clean.md) | `luacheck lua/ init.lua` MUST report no warnings with the settings in `.luacheckrc`. | approved |
+| [REQ-0900](REQ-0900-stylua-formatted.md) | Every Lua file under `lua/`, `tests/` and `bin/`, and `init.lua`, MUST pass `stylua --check` with the settings in `.stylua.toml`. | approved |
+| [REQ-0910](REQ-0910-luacheck-clean.md) | `luacheck lua/ init.lua tests/ bin/` MUST report no warnings with the settings in `.luacheckrc`. | approved |
 | [REQ-0920](REQ-0920-spdx-header.md) | Every Lua and shell file MUST open with the `SPDX-License-Identifier: MIT` line and the copyright line. | approved |
 | [REQ-0921](REQ-0921-header-full-mit.md) | Every relevant text file MUST begin with a header holding the full MIT licence notice. | withdrawn |
 | [REQ-0922](REQ-0922-header-file-field.md) | Each header's `@file` field MUST be the file's POSIX path from the repository root. | withdrawn |
