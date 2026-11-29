@@ -34,4 +34,4 @@ It enters at implement. Minor, because only a number is wrong.
 
 ## Closed by
 
-Not closed: no fix and no regression check exist yet.
+Closed by the pull request that adds the schema unit tests: the guide lists eleven checks, as many as the script runs. No check guards the count.

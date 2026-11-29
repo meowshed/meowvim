@@ -18,6 +18,7 @@ This covers the test script and its self-test, the docs check, the update script
 ## Boundary
 
 - `bin/test-config.sh` tests the configuration at `$NVIM_CONFIG`, by default `~/.config/nvim`, and exits 1 when any test fails (from bin/test-config.sh:18, 289-295, high).
+- `tests/config_schema_test.lua` runs as `nvim -l tests/config_schema_test.lua`, loads the schema and the defaults from the tree and exits 1 when any case fails (from tests/config_schema_test.lua, high).
 - `bin/test-config-selftest.sh` sources the test script and breaks one condition per case against a scratch config home, and exits 1 when a check doesn't fail as it should; `mise run selftest` runs it, and `mise run test` runs it before the test script (from bin/test-config-selftest.sh; mise.toml, high).
 - `bin/check-docs.lua` runs as `nvim --headless -c "luafile bin/check-docs.lua"` and exits 1 on the first run with a problem (from bin/check-docs.lua:7, 146-152, high).
 - `bin/update-meowvim.sh` updates the plugins, and `--rollback [name]` lists or restores a restore point; `NVIM_BACKUP_DIR` defaults to `~/.local/share/nvim/backups`, and 10 restore points are kept (from bin/update-meowvim.sh:21-26, 56-73, high).
@@ -30,7 +31,7 @@ It must do the following, as the requirements in force state:
 
 - The documentation must name a `<leader>` mapping or a `:Command` only when the configuration defines it. (REQ-0800)
 - `doc/meowvim.txt` must carry a `*:Name*` tag for every user command the configuration defines. (REQ-0810)
-- The documentation must describe what the code does. (REQ-0820; broken now, BUG-0160, BUG-0170, BUG-0180, BUG-0190, BUG-0200)
+- The documentation must describe what the code does. (REQ-0820; broken now, BUG-0170, BUG-0180, BUG-0190, BUG-0200)
 - The documentation must not use marketing language. (REQ-0830)
 - The documentation must say where the mappings that aren't in `lua/config/keymaps.lua` are declared. (REQ-0840)
 - Every Lua file under `lua/` and `init.lua` must pass `stylua --check` with the settings in `.stylua.toml`. (REQ-0900)
@@ -70,7 +71,7 @@ It must do the following, as the requirements in force state:
 
 What it does now:
 
-- The test script checks, in order: a clean start, the config module, the user config the configuration loads (listing the validation errors), the plugins (each installed, none with a failed task, each startup plugin loaded), lspconfig, installed parsers, the health report, keymap conflicts (a missing result fails), the docs check and a Lua syntax pass (from bin/test-config.sh, high).
+- The test script checks, in order: a clean start, the config module, the schema unit tests, the user config the configuration loads (listing the validation errors), the plugins (each installed, none with a failed task, each startup plugin loaded), lspconfig, installed parsers, the health report, keymap conflicts (a missing result fails), the docs check and a Lua syntax pass (from bin/test-config.sh, high).
 - The docs check reads eight documents and checks every `<leader>` mapping and `:Command` they name against the running configuration, then checks that every user command has a tag in `doc/meowvim.txt` (from bin/check-docs.lua:16-25, 92-143, high).
 - The update script saves `lazy-lock.json` as a restore point, runs `Lazy! sync`, checks the health report for the cross marker and prunes old restore points (from bin/update-meowvim.sh:33-108, 120-162, high).
 - CI's lint job installs stylua and Lua from `mise.toml` at a pinned mise version, builds luacheck 1.2.0 with luarocks, then runs `stylua --check lua/ init.lua`, a check that stylua parses a LuaJIT literal, and `luacheck lua/ init.lua`, on Ubuntu and macOS (from .github/workflows/ci.yml, high).
@@ -81,5 +82,5 @@ What it does now:
 - The docs check reads its documents by relative path, so it works only from the repository root (from bin/test-config.sh:205 and bin/check-docs.lua:17-27, medium).
 - Whether `nvim --headless "+Lazy! sync" +qa` exits non-zero on a failed sync isn't established, so the update script's rollback-on-failure branch may never run (from bin/update-meowvim.sh:75-79, 145-149, low).
 - CI doesn't format or lint `bin/check-docs.lua` (from .github/workflows/ci.yml, high).
-- The self-test covers the user-config, plugin and keymap checks only; `test_lsp_config`, `test_nvim_starts`, the parser count and the Lua syntax pass have no case (from bin/test-config-selftest.sh, high).
+- The self-test covers the user-config, plugin, keymap and schema checks only; `test_lsp_config`, `test_nvim_starts`, the parser count and the Lua syntax pass have no case (from bin/test-config-selftest.sh, high).
 - The test script's `test_lsp_config` only requires `lspconfig`, because CI skips the language-server setup (from lua/plugins/nvim-lspconfig.lua, bin/test-config.sh, high).

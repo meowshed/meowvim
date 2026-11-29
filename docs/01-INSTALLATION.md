@@ -157,10 +157,11 @@ sync` and then `:checkhealth meowvim`.
 
 ## Checking a change
 
-`bin/test-config.sh` runs what CI runs. It checks nine things:
+`bin/test-config.sh` runs what CI runs. It checks eleven things:
 
 - Neovim starts
 - the configuration layer loads
+- the config schema and its defaults agree
 - your user config validates
 - the plugins load
 - the LSP setup answers
