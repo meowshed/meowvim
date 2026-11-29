@@ -3,7 +3,7 @@ id: REQ-0999
 artifact: requirement
 topic: repo
 class: non-functional
-status: draft
+status: approved
 revised: 2026-11-29
 elaborates: []
 verification: behavioural
