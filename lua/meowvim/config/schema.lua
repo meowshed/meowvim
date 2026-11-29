@@ -114,7 +114,10 @@ M.schema = {
 -- Validate a value against schema definition
 function M.validate_value(value, schema_def)
   if schema_def.type == "boolean" then
-    return type(value) == "boolean", "expected boolean"
+    if type(value) ~= "boolean" then
+      return false, "expected boolean"
+    end
+    return true
   elseif schema_def.type == "string" then
     if type(value) ~= "string" then
       return false, "expected string"
@@ -135,7 +138,10 @@ function M.validate_value(value, schema_def)
     end
     return true
   elseif schema_def.type == "table" then
-    return type(value) == "table", "expected table"
+    if type(value) ~= "table" then
+      return false, "expected table"
+    end
+    return true
   end
   return true
 end
@@ -145,7 +151,15 @@ function M.validate(config)
   local errors = {}
 
   for section, section_schema in pairs(M.schema) do
-    if config[section] then
+    if section_schema.type then
+      -- A section that is itself a value, such as `plugins`, has no keys to walk.
+      if config[section] ~= nil then
+        local ok, err = M.validate_value(config[section], section_schema)
+        if not ok then
+          table.insert(errors, string.format("%s: %s", section, err))
+        end
+      end
+    elseif config[section] then
       for key, schema_def in pairs(section_schema) do
         if type(schema_def) == "table" and schema_def.type then
           local value = config[section][key]

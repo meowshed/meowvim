@@ -31,13 +31,9 @@ local function equal(name, got, want)
   check(name, vim.deep_equal(got, want), "got " .. vim.inspect(got) .. ", wanted " .. vim.inspect(want))
 end
 
--- validate_value returns (ok, message); only a failure's message is meant to be read.
+-- validate_value returns (true) on success and (false, message) on failure.
 local function value(def, v)
-  local ok, message = schema.validate_value(v, def)
-  if ok then
-    return { true }
-  end
-  return { false, message }
+  return { schema.validate_value(v, def) }
 end
 
 local boolean = { type = "boolean" }
@@ -91,6 +87,12 @@ equal(
   { false, { "core.enable_copilot: expected boolean" } }
 )
 equal("a false boolean is valid", validate({ editor = { wrap = false } }), { true, {} })
+equal(
+  "a section that is a value must be a table",
+  validate({ plugins = "x" }),
+  { false, { "plugins: expected table" } }
+)
+equal("a table section is valid", validate({ plugins = {}, custom = { a = 1 } }), { true, {} })
 equal("an unknown key is ignored", validate({ editor = { not_a_key = 1 } }), { true, {} })
 equal("an unknown section is ignored", validate({ not_a_section = { x = 1 } }), { true, {} })
 
