@@ -180,7 +180,7 @@ sync` and then `:checkhealth meowvim`.
 Keep your old configuration at `~/.config/nvim.backup` until you are sure. Add
 your own plugin specs as new files in `lua/plugins/`, one per plugin, and lazy
 picks them up without any further registration. Options belong in
-`lua/config/options.lua` and mappings in `lua/config/keymaps.lua`, where
+`lua/meowvim/options.lua` and mappings in `lua/meowvim/keymaps/`, where
 which-key shows them alongside everything else.
 
 ## Removal

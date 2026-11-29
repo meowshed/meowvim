@@ -36,10 +36,10 @@ It must do the following, as the requirements in force state:
 
 What it does now:
 
-- A session is restored on a fresh interactive start with no file arguments when a session exists for the directory or the project has an `on_open` (from lua/utils/session.lua:68-155, high).
+- A session is restored on a fresh interactive start with no file arguments when a session exists for the directory or the project has an `on_open` (from lua/meowvim/util/session.lua:68-155, high).
 - The dashboard opens only when `performance.startup_dashboard` is on and no session will be restored (from lua/plugins/snacks.lua:37-44, high).
 - Sessions are saved 100 ms after each directory change unless `sessions.auto_save` is false (from lua/plugins/persistence.lua:41-55, high).
-- Picking a project saves the session, closes every listed buffer by force, changes directory, runs `on_open` and loads the project's session (from lua/plugins/snacks.lua:149-206 and lua/utils/session.lua:157-181, high).
+- Picking a project saves the session, closes every listed buffer by force, changes directory, runs `on_open` and loads the project's session (from lua/plugins/snacks.lua:149-206 and lua/meowvim/util/session.lua:157-181, high).
 - Pickers show hidden files, and the explorer replaces netrw and opens on the right (from lua/plugins/snacks.lua:107-130, high).
 - Auto-save is off by default; when on, it saves after 1500 ms, and immediately on leaving a buffer or losing focus (from lua/plugins/auto-save.lua:10-47 and lua/meowvim/config/defaults.lua:35, high).
 - hbac closes buffers beyond `performance.buffer_threshold` unless `performance.buffer_auto_close` is false (from lua/plugins/hbac.lua:10-28, high).
@@ -47,7 +47,7 @@ What it does now:
 
 ## Failure paths
 
-- A failed session save or load shows an ERROR naming the error (from lua/utils/session.lua:35-63, high).
-- Picking a project discards unsaved changes in listed buffers, because it saves the session but not the buffers (from lua/plugins/snacks.lua:158-174 and lua/utils/session.lua:25, medium).
+- A failed session save or load shows an ERROR naming the error (from lua/meowvim/util/session.lua:35-63, high).
+- Picking a project discards unsaved changes in listed buffers, because it saves the session but not the buffers (from lua/plugins/snacks.lua:158-174 and lua/meowvim/util/session.lua:25, medium).
 - The project picker runs `on_open` without a guard (from lua/plugins/snacks.lua:182-184, high).
 - When silicon isn't executable, its setup is skipped (from lua/plugins/silicon.lua:17-19, high).

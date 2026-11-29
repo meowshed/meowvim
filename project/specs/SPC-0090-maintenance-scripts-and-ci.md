@@ -33,7 +33,7 @@ It must do the following, as the requirements in force state:
 - `doc/meowvim.txt` must carry a `*:Name*` tag for every user command the configuration defines. (REQ-0810)
 - The documentation must describe what the code does. (REQ-0820; broken now, BUG-0170, BUG-0180, BUG-0190, BUG-0200)
 - The documentation must not use marketing language. (REQ-0830)
-- The documentation must say where the mappings that aren't in `lua/config/keymaps.lua` are declared. (REQ-0840)
+- The documentation must say where the mappings that aren't in `lua/meowvim/keymaps/` are declared. (REQ-0840)
 - Every Lua file under `lua/` and `init.lua` must pass `stylua --check` with the settings in `.stylua.toml`. (REQ-0900)
 - `luacheck lua/ init.lua` must report no warnings with the settings in `.luacheckrc`. (REQ-0910)
 - Every Lua and shell file must open with the `SPDX-License-Identifier: MIT` line and the copyright line. (REQ-0920)

@@ -273,11 +273,12 @@ to disk.
   doc/                  :help meowvim
   docs/                 these guides
   lua/
-    config/             options.lua and keymaps.lua
-    meowvim/            config layer, themes, health, profiler
+    meowvim/            everything that isn't a plugin spec
       config/           loader, defaults, schema, cache, watcher
+      keymaps/          one module per area, plus shared helpers and icons
+      util/             sessions, toggles, LSP fallbacks, upstream workarounds
+      options.lua       editor options set at startup
     plugins/            one file per plugin
-    utils/              sessions, toggles, LSP fallbacks, upstream workarounds
 ```
 
 Add a plugin by dropping a new file in `lua/plugins/`; lazy.nvim picks it up

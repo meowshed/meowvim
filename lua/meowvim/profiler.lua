@@ -141,7 +141,7 @@ vim.api.nvim_create_user_command("MeasureRender", function()
   M.measure_buffer_render()
 end, { desc = "Measure buffer render time" })
 
--- Keymaps live in lua/config/keymaps.lua under the <leader>oP group; the
+-- Keymaps live in lua/meowvim/keymaps/ui.lua under the <leader>oP group; the
 -- <leader>oPs binding registered here used to be shadowed by the :StartupTime
 -- mapping declared there.
 

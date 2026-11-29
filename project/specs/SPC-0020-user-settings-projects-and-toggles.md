@@ -21,7 +21,7 @@ This covers the user's settings file, its validation and reloading, per-project 
 - When `config.lua` is missing, it's created from a template with an INFO notification "Created default config at <path>" (from lua/meowvim/config/init.lua:25-81, high).
 - The parsed settings are cached in `stdpath("state")/meowvim/config_cache.lua` (from lua/meowvim/config/cache.lua:9-15, high).
 - Commands: `:MeowvimConfig`, `:MeowvimConfigReload`, `:MeowvimConfigValidate`, `:MeowvimConfigShow`, `:MeowvimProjects`, `:MeowvimProject {name}` and `:MeowvimProjectCurrent` (from lua/meowvim/commands.lua:10-83, high).
-- `<leader>op` copies the toggles into the settings and writes `config.lua` (from lua/config/keymaps.lua:1480-1495, high).
+- `<leader>op` copies the toggles into the settings and writes `config.lua` (from lua/meowvim/keymaps/, high).
 - String values expand `$VAR` and `${VAR}`, and an unset variable becomes an empty string (from lua/meowvim/config/init.lua:83-106, high).
 - The settings have the sections `core`, `editor`, `ui`, `performance`, `lsp`, `formatting`, `linting`, `git`, `sessions`, `snacks`, `toggles`, `plugins` and `custom`, with defaults in `lua/meowvim/config/defaults.lua` and constraints in `lua/meowvim/config/schema.lua` (from lua/meowvim/config/defaults.lua and lua/meowvim/config/schema.lua, high).
 - A project entry in `projects.lua` has `path` (required), `theme`, `variant`, `on_open` and `inherit` (from lua/meowvim/config/init.lua:134-160, high).
@@ -55,8 +55,8 @@ What it does now:
 - The current project is the first one whose expanded path equals the working directory or is a string prefix of it, so `/a/foo` also matches `/a/foobar`, which breaks REQ-0350 (BUG-0150) (from lua/meowvim/config/init.lua:380-408, medium).
 - Detection re-runs on every `DirChanged` (from lua/meowvim/day_night.lua:479-488, high).
 - Persisting writes the whole in-memory configuration back to `config.lua`, sorted, which drops the user's comments and layout and writes runtime-only values such as a project's theme (from lua/meowvim/config/init.lua:453-532, medium).
-- Each toggle is mirrored in a `vim.g` variable that sessions carry. A stored value wins over the settings file, which wins over the default (from lua/utils/toggles.lua:4-55, 109-160, high).
-- Of the toggles, only inlay hints, lint, Copilot, deleted lines, auto-format and auto-save are applied at startup; the rest take effect when their `<leader>o` key runs (from lua/utils/toggles.lua and a search of lua/, medium).
+- Each toggle is mirrored in a `vim.g` variable that sessions carry. A stored value wins over the settings file, which wins over the default (from lua/meowvim/util/toggles.lua:4-55, 109-160, high).
+- Of the toggles, only inlay hints, lint, Copilot, deleted lines, auto-format and auto-save are applied at startup; the rest take effect when their `<leader>o` key runs (from lua/meowvim/util/toggles.lua and a search of lua/, medium).
 
 ## Failure paths
 

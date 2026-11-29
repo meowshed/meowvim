@@ -17,7 +17,7 @@ return {
       --
       -- These panel maps are remapped from spectre's defaults (<leader>q, <leader>c,
       -- <leader>o and <leader>r{c,p,d}), which sit on the Quit, Code, Options
-      -- and Review groups in lua/config/keymaps.lua and shadow them in the panel.
+      -- and Review groups in lua/meowvim/keymaps/ and shadow them in the panel.
       mapping = {
         ["send_to_qf"] = {
           map = "<leader>Q",

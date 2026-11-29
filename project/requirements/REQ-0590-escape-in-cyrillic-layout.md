@@ -16,4 +16,4 @@ verification: behavioural
 
 Leaving insert mode MUST work while a Cyrillic keyboard layout is active.
 
-(from https://github.com/meowshed/meowvim/pull/21; lua/config/keymaps.lua:1755, high)
+(from https://github.com/meowshed/meowvim/pull/21; lua/meowvim/keymaps/, high)

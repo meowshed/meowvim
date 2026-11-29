@@ -1,7 +1,7 @@
 -- SPDX-License-Identifier: MIT
 -- Copyright (c) 2025 Andrew Vasilyev < me@retran.me >
 
--- @file: lua/utils/patches.lua
+-- @file: lua/meowvim/util/patches.lua
 -- @brief: Utility functions for applying Neovim patches and fixes.
 
 local M = {}

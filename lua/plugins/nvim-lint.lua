@@ -32,7 +32,7 @@ return {
   "mfussenegger/nvim-lint",
   event = { "BufReadPre", "BufNewFile" },
   config = function()
-    local toggles = require("utils.toggles")
+    local toggles = require("meowvim.util.toggles")
     local lint = require("lint")
 
     local config_ok, config = pcall(require, "meowvim.config")

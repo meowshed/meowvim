@@ -2,7 +2,7 @@
 
 <!-- meow-flow index -->
 
-179 requirements in all: 119 approved, 21 rejected, 1 superseded, 38 withdrawn.
+181 requirements in all: 121 approved, 21 rejected, 1 superseded, 38 withdrawn.
 
 | Identifier | What it requires | Status |
 | --- | --- | --- |
@@ -73,6 +73,7 @@
 | [REQ-0591](REQ-0591-jump-by-label.md) | The configuration MUST let the user jump to any visible match by typing its label. | approved |
 | [REQ-0592](REQ-0592-one-key-terminal.md) | One key MUST toggle a terminal from both normal mode and terminal mode. | approved |
 | [REQ-0593](REQ-0593-completion-without-arrows.md) | The completion menu MUST be navigable without the arrow keys. | approved |
+| [REQ-0595](REQ-0595-keymap-modules-follow-the-leader-groups.md) | Each module under `lua/meowvim/keymaps/` MUST declare the mappings of one topic, the one its file name gives. | approved |
 | [REQ-0600](REQ-0600-no-format-over-5000-lines.md) | The configuration MUST NOT format a buffer longer than 5000 lines on save. | approved |
 | [REQ-0605](REQ-0605-auto-pair-brackets.md) | When the user types an opening bracket or quote, the configuration MUST insert its closing one. | approved |
 | [REQ-0606](REQ-0606-tab-out-of-brackets.md) | The configuration MUST let the user tab out of a closing bracket. | withdrawn |
@@ -104,7 +105,7 @@
 | [REQ-0810](REQ-0810-every-command-has-help-tag.md) | `doc/meowvim.txt` MUST carry a `*:Name*` tag for every user command the configuration defines. | approved |
 | [REQ-0820](REQ-0820-docs-match-code.md) | The documentation MUST describe what the code does. | approved |
 | [REQ-0830](REQ-0830-no-marketing-language.md) | The documentation MUST NOT use marketing language. | approved |
-| [REQ-0840](REQ-0840-document-keymaps-outside-table.md) | The documentation MUST say where the mappings that aren't in `lua/config/keymaps.lua` are declared. | approved |
+| [REQ-0840](REQ-0840-document-keymaps-outside-table.md) | The documentation MUST say where the mappings that aren't in `lua/meowvim/keymaps/` are declared. | approved |
 | [REQ-0850](REQ-0850-command-descriptions-accurate.md) | Every user command's description MUST describe what the command does. | approved |
 | [REQ-0860](REQ-0860-name-in-lower-case.md) | The documentation MUST write the project's name as "meowvim". | approved |
 | [REQ-0870](REQ-0870-readme-copy-paste-commands.md) | The README MUST give installation commands a reader can paste as they stand. | approved |
@@ -185,6 +186,7 @@
 | [REQ-1236](REQ-1236-no-hardcoded-config-path-in-scripts.md) | Scripts MUST NOT hardcode `~/.config/nvim`. | rejected |
 | [REQ-1238](REQ-1238-no-backup-files-committed.md) | The repository MUST NOT carry backup files such as `lualine.lua.backup`. | rejected |
 | [REQ-1240](REQ-1240-copilot-env-exactly-true.md) | Copilot MUST turn on only when `MEOW_ENABLE_COPILOT` is exactly `"true"`. | rejected |
+| [REQ-1300](REQ-1300-code-lives-under-one-namespace.md) | The Lua modules the configuration owns MUST live under `lua/meowvim/` or `lua/plugins/`. | approved |
 
 By topic:
 
@@ -192,11 +194,12 @@ By topic:
 - docs: REQ-0108, REQ-0109, REQ-0800, REQ-0810, REQ-0820, REQ-0830, REQ-0840, REQ-0850, REQ-0860, REQ-0870, REQ-0875, REQ-0877, REQ-0878, REQ-0880, REQ-0881, REQ-0882, REQ-0883, REQ-0884, REQ-0885, REQ-0886, REQ-0887, REQ-0888, REQ-0889, REQ-0890, REQ-0891, REQ-0892, REQ-0893, REQ-0894, REQ-0895, REQ-0896, REQ-0897, REQ-0898, REQ-0899
 - editing: REQ-0600, REQ-0605, REQ-0606, REQ-0607, REQ-0610, REQ-0615, REQ-0620, REQ-0630, REQ-0640, REQ-0645, REQ-0650, REQ-0660, REQ-0670, REQ-0680, REQ-0690, REQ-0694, REQ-0696, REQ-0697, REQ-0698, REQ-0699
 - git: REQ-1100, REQ-1110
-- keymaps: REQ-0500, REQ-0510, REQ-0520, REQ-0530, REQ-0540, REQ-0550, REQ-0560, REQ-0570, REQ-0580, REQ-0590, REQ-0591, REQ-0592, REQ-0593
+- keymaps: REQ-0500, REQ-0510, REQ-0520, REQ-0530, REQ-0540, REQ-0550, REQ-0560, REQ-0570, REQ-0580, REQ-0590, REQ-0591, REQ-0592, REQ-0593, REQ-0595
 - platform: REQ-0100, REQ-0101, REQ-0105, REQ-0106, REQ-0107, REQ-0110, REQ-0111, REQ-0112, REQ-0113, REQ-0114, REQ-0115, REQ-0116, REQ-0120, REQ-0130, REQ-0140, REQ-0150, REQ-0160, REQ-0170, REQ-0180, REQ-0190, REQ-0195
 - repo: REQ-0876, REQ-0900, REQ-0910, REQ-0920, REQ-0921, REQ-0922, REQ-0923, REQ-0924, REQ-0925, REQ-0926, REQ-0927, REQ-0928, REQ-0929, REQ-0930, REQ-0940, REQ-0950, REQ-0960, REQ-0970, REQ-0980, REQ-0985, REQ-0986, REQ-0987, REQ-0988, REQ-0990, REQ-0995, REQ-0997, REQ-0998, REQ-0999
 - review: REQ-1200, REQ-1202, REQ-1204, REQ-1206, REQ-1208, REQ-1210, REQ-1212, REQ-1214, REQ-1216, REQ-1218, REQ-1220, REQ-1222, REQ-1224, REQ-1226, REQ-1228, REQ-1230, REQ-1232, REQ-1234, REQ-1236, REQ-1238, REQ-1240
 - settings: REQ-0300, REQ-0310, REQ-0320, REQ-0330, REQ-0340, REQ-0350, REQ-0355, REQ-0356, REQ-0357, REQ-0358, REQ-0359, REQ-0360, REQ-0370, REQ-0380, REQ-0390, REQ-0395
+- structure: REQ-1300
 - themes: REQ-0400, REQ-0410, REQ-0420, REQ-0430, REQ-0440, REQ-0445, REQ-0446
 - tools: REQ-0200, REQ-0205, REQ-0210, REQ-0220, REQ-0230, REQ-0240, REQ-0250, REQ-0260
 - workspace: REQ-0700, REQ-0710, REQ-0720, REQ-0740, REQ-0750, REQ-0760, REQ-0765

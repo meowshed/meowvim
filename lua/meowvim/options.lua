@@ -1,7 +1,7 @@
 -- SPDX-License-Identifier: MIT
 -- Copyright (c) 2025 Andrew Vasilyev < me@retran.me >
 
--- @file: lua/config/options.lua
+-- @file: lua/meowvim/options.lua
 -- @brief: Neovim editor options and settings configuration.
 
 local opt = vim.opt

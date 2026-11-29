@@ -27,7 +27,7 @@ here, and a machine that lacks one does without that feature.
   treesitter, workspace symbols become a project grep, and folds fall through to
   indentation.
 - Mappings with a description and an icon, rendered by which-key and kept
-  mostly in one table in `lua/config/keymaps.lua`. `:KeymapConflicts` finds
+  mostly in the modules under `lua/meowvim/keymaps/`, one per area. `:KeymapConflicts` finds
   collisions.
 - Toggles that survive a restart: `<leader>op` writes the switches under
   `<leader>o` back to your config.

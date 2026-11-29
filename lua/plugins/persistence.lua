@@ -6,7 +6,7 @@
 --
 -- persistence only understands `dir`, `need` and `branch`; the `options` and
 -- `pre_save` keys that used to be set here were silently ignored (session
--- contents come from `vim.o.sessionoptions`, set in lua/config/options.lua).
+-- contents come from `vim.o.sessionoptions`, set in lua/meowvim/options.lua).
 
 return {
   "folke/persistence.nvim",
@@ -23,7 +23,7 @@ return {
       group = vim.api.nvim_create_augroup("PersistenceAutoRestore", { clear = true }),
       nested = true,
       callback = function()
-        require("utils.session").auto_restore()
+        require("meowvim.util.session").auto_restore()
       end,
     })
   end,

@@ -34,7 +34,7 @@ return {
       },
     })
 
-    -- Float borders come from `vim.o.winborder` (see lua/config/options.lua);
+    -- Float borders come from `vim.o.winborder` (see lua/meowvim/options.lua);
     -- Neovim 0.12 applies it to every floating window, so hover and signature
     -- help need no per-handler border config of their own.
     local config_ok, config = pcall(require, "meowvim.config")
@@ -60,7 +60,7 @@ return {
       },
     })
 
-    -- `vim.g.inlay_hints_enabled` is owned by utils.toggles (<leader>oi) and
+    -- `vim.g.inlay_hints_enabled` is owned by meowvim.util.toggles (<leader>oi) and
     -- seeded from `toggles.inlay_hints` in the user config, so honour it here
     -- instead of switching hints on for every buffer that supports them.
     local on_attach = function(client, bufnr)
@@ -120,7 +120,7 @@ return {
         },
       },
       ts_ls = {
-        -- <leader>co is mapped globally in lua/config/keymaps.lua and checks the
+        -- <leader>co is mapped globally in lua/meowvim/keymaps/code.lua and checks the
         -- filetype itself, so no buffer-local mapping is needed here.
         on_attach = function(client)
           client.server_capabilities.documentFormattingProvider = false

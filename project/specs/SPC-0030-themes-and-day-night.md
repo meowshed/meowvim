@@ -19,7 +19,7 @@ This covers the 17 bundled colorschemes, switching between them, and following t
 
 - 17 themes are described once, in `lua/meowvim/themes.lua`, and both the plugin specs and the switcher are generated from that table (from lua/meowvim/themes.lua:7-9, 20-433, high).
 - Commands: `:ColorschemeSelect`, `:ThemeSettings`, `:DayNightMode [manual|auto]`, `:DayNightToggle`, `:DayNightSetup`, `:DayNightSetTheme day|night` and `:DayNightPreset [name]` (from lua/meowvim/colorscheme_switcher.lua:185-187, lua/meowvim/theme_manager.lua:193-195, lua/meowvim/day_night.lua:490-543 and lua/meowvim/day_night_presets.lua:276-293, high).
-- `<leader>ok` opens the theme settings, and `<leader>oK` switches between the day and night theme (from lua/config/keymaps.lua:1498-1513, high).
+- `<leader>ok` opens the theme settings, and `<leader>oK` switches between the day and night theme (from lua/meowvim/keymaps/, high).
 - 16 presets pair a day theme with a night theme (from lua/meowvim/day_night_presets.lua:32-174, high).
 - The appearance probe uses `osascript` or `defaults` on macOS, `reg query` on Windows, and `gsettings`, `kreadconfig5` or the freedesktop portal elsewhere (from lua/meowvim/day_night.lua:22-104, high).
 - The lazygit theme is written to `stdpath("state")/meowvim/lazygit-theme.yml` and layered over the user's lazygit config through `LG_CONFIG_FILE` (from lua/plugins/lazygit.lua:32-48, 91-95, high).

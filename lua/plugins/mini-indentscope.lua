@@ -8,7 +8,7 @@ return {
   "nvim-mini/mini.indentscope",
   event = { "BufReadPre", "BufNewFile" },
   config = function()
-    local toggles = require("utils.toggles")
+    local toggles = require("meowvim.util.toggles")
     local indentscope = require("mini.indentscope")
 
     indentscope.setup({

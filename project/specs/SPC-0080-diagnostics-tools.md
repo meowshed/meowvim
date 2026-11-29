@@ -19,7 +19,7 @@ This covers the health check, the profiler and the startup tracker. The keymap c
 
 - `:checkhealth meowvim` runs the health check (from lua/meowvim/health.lua:387-396, high).
 - Commands: `:ProfileStart`, `:ProfileStop`, `:MeowvimProfile`, `:MeasureRender` and `:StartupTrends` (from lua/meowvim/profiler.lua:128-142 and lua/meowvim/startup_tracker.lua:155-157, high).
-- Mappings live under `<leader>oP` (from lua/config/keymaps.lua:1249-1279, high).
+- Mappings live under `<leader>oP` (from lua/meowvim/keymaps/, high).
 - The profiler writes `/tmp/nvim-profile.log`, and the tracker writes `stdpath("data")/startup_metrics.json` (from lua/meowvim/profiler.lua:42-45 and lua/meowvim/startup_tracker.lua:9, high).
 
 ## Behaviour

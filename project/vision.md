@@ -58,7 +58,7 @@ Ranked, the first winning a conflict. The sources state the goals but no order; 
 ## Risks
 
 - One person maintains it (from https://github.com/meowshed/meowvim/pull/4#issuecomment-3084435846, high), so its review happens mostly through automated reviewers (from the GitHub history, medium).
-- It tracks Neovim 0.12 and nightly, and several fixes work around bugs in a specific Neovim or server version, such as the treesitter range patch and the rust-analyzer 1.96 guard (from lua/utils/patches.lua:10-12 and ADR-0090, high).
+- It tracks Neovim 0.12 and nightly, and several fixes work around bugs in a specific Neovim or server version, such as the treesitter range patch and the rust-analyzer 1.96 guard (from lua/meowvim/util/patches.lua:10-12 and ADR-0090, high).
 - The code disagrees with the docs in places the onboarding report lists, such as user editor settings being overwritten at startup (from init.lua:26, 34, high).
 
 ## Where it is going

@@ -1,7 +1,7 @@
 -- SPDX-License-Identifier: MIT
 -- Copyright (c) 2025 Andrew Vasilyev < me@retran.me >
 
--- @file: lua/utils/hooks.lua
+-- @file: lua/meowvim/util/hooks.lua
 -- @brief: Utility functions for managing Neovim hooks and events.
 
 local M = {}

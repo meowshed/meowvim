@@ -10,7 +10,7 @@
 -- Keymaps:
 --   <C-l>  (insert)  – accept inline suggestion (blink-cmp.lua handles fallback to blink)
 --   <Esc>  (insert)  – dismiss inline suggestion (blink-cmp.lua checks suggestion.is_visible())
---   <leader>oC       – toggle Copilot on/off globally (keymaps.lua)
+--   <leader>oC       – toggle Copilot on/off globally (lua/meowvim/keymaps/ui.lua)
 
 return {
   "zbirenbaum/copilot.lua",

@@ -18,7 +18,7 @@ issue: 75
 
 macOS (Darwin 27.0, arm64), Neovim 0.12.5, at revision `b1b9543`, read from the tree.
 
-1. Read `docs/KEYMAPS.md:14-16`, `docs/03-WORKFLOWS.md:24-26` and `lua/config/keymaps.lua:410-418`.
+1. Read `docs/KEYMAPS.md:14-16`, `docs/03-WORKFLOWS.md:24-26` and `lua/meowvim/keymaps/`.
 
 ## What the system does
 

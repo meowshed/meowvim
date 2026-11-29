@@ -35,7 +35,7 @@ Not recorded in the sources.
 
 ## Consequences
 
-Superseded: tasks now live under `<leader>x` Execute (`lua/config/keymaps.lua:1080`).
+Superseded: tasks now live under `<leader>x` Execute (`lua/meowvim/keymaps/`).
 
 ## How I will know it was realised
 
