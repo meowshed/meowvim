@@ -2,9 +2,9 @@
 id: SPC-0010
 artifact: spec
 status: live
-revised: 2026-09-27
+revised: 2026-11-29
 checked-at:
-states: [REQ-0100, REQ-0110, REQ-0120, REQ-0130, REQ-0140, REQ-0150, REQ-0160, REQ-0170, REQ-0180, REQ-0190, REQ-0195, REQ-0105]
+states: [REQ-0100, REQ-0110, REQ-0120, REQ-0130, REQ-0140, REQ-0150, REQ-0160, REQ-0170, REQ-0180, REQ-0190, REQ-0195, REQ-0105, REQ-0998]
 ---
 
 <!-- Written to the writing standard meow-prose ships: lead with the answer, give each rule its reason in the same sentence, and show the failing case. -->
@@ -18,12 +18,12 @@ This covers what happens from `nvim` starting to the editor being ready: the mod
 ## Boundary
 
 - When `~/.local/share/mise/shims` exists and isn't on `PATH`, startup prepends it (from init.lua:16-20, high).
-- When lazy.nvim is missing, startup clones it from `https://github.com/folke/lazy.nvim.git` on the `stable` branch into `stdpath("data")/lazy/lazy.nvim` (from init.lua:37-41, high).
+- When lazy.nvim is missing, startup clones it from `https://github.com/folke/lazy.nvim.git` on the `stable` branch into `stdpath("data")/lazy/lazy.nvim`, then checks out the commit `lazy-lock.json` records for `lazy.nvim`; a lock that is missing or unreadable keeps the `stable` clone (from init.lua:37-62, high).
 - Plugin specs are imported from `lua/plugins/`, one spec per file (from init.lua:45, high).
 - `core.update_check` turns lazy.nvim's update checker on, with its notifications off (from init.lua:49-52, high).
 - `COLORTERM`, `TERM` and `TERM_PROGRAM` decide `termguicolors` (from lua/config/options.lua:23-31, high).
 - `TMUX` and `ZELLIJ` select a short window title (from lua/utils/hooks.lua:43-61, high).
-- `lazy-lock.json` pins 83 plugins by branch and commit (from lazy-lock.json:2-84, high).
+- `lazy-lock.json` pins 81 plugins, lazy.nvim among them, by branch and commit (from lazy-lock.json, high).
 
 ## Behaviour
 
@@ -41,6 +41,7 @@ It must do the following, as the requirements in force state:
 - The configuration must not carry a hardcoded local `dir =` override in any plugin spec. (REQ-0190)
 - A plugin must not load before the trigger its spec declares, unless another plugin that has loaded needs it. (REQ-0195; broken now, BUG-0050)
 - The configuration must work fully in a terminal, with no GUI client. (REQ-0105)
+- Starting the configuration on a machine with no plugins and restoring them must leave `lazy-lock.json` unchanged. (REQ-0998)
 
 What it does now:
 
@@ -58,6 +59,7 @@ What it does now:
 ## Failure paths
 
 - When the config module fails to load, startup shows an ERROR notification "Failed to load meowvim config", sets the leader to space, turns the update checker off and skips the commands, watcher, theme and diagnostics modules (from init.lua:27-31, 50, 95-107, high).
-- When the lazy.nvim clone fails, nothing checks it, and startup stops with a Lua error at `require("lazy")` (from init.lua:38-44, medium).
+- When the lazy.nvim clone fails, startup prints "Failed to clone lazy.nvim" with git's output, waits for a key and exits with status 1 (from init.lua:41-49, high).
+- When the lazy.nvim clone succeeds but the locked commit can't be checked out, the `stable` clone stays and startup goes on (from init.lua:55-62, high).
 - The patches `require("snacks")` without a guard, so startup errors when snacks.nvim is missing (from lua/utils/patches.lua:60, medium).
 - When `core.theme` names no known theme, no colorscheme is applied at startup (from lua/plugins/themes.lua:15-37, high).
