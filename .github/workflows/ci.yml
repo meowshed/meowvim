@@ -121,13 +121,18 @@ jobs:
         uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
           path: ~/.local/share/nvim/lazy
-          key: plugins-${{ runner.os }}-${{ matrix.nvim-version }}-${{ hashFiles('lazy-lock.json') }}
-          restore-keys: plugins-${{ runner.os }}-${{ matrix.nvim-version }}-
+          key: plugins-v2-${{ runner.os }}-${{ matrix.nvim-version }}-${{ hashFiles('lazy-lock.json') }}
+          restore-keys: plugins-v2-${{ runner.os }}-${{ matrix.nvim-version }}-
 
       # restore installs what is missing and checks out the locked commit, where
       # sync would move every plugin to its newest one and test what nobody ships.
       - name: Install the locked plugins
         run: nvim --headless "+Lazy! restore" +qa
+
+      # `Lazy! restore` writes the commit it finds back to lazy-lock.json, so a
+      # difference means a plugin, lazy.nvim included, isn't at its locked commit.
+      - name: Check the lock file is unchanged
+        run: git diff --exit-code lazy-lock.json
 
       - name: Run the config tests
         run: bash bin/test-config.sh
