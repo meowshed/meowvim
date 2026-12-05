@@ -90,9 +90,11 @@ pressing the motion key again advances to the next match.
 
 ## Windows
 
-Splits, focus, size, and tabs. `<C-h>`, `<C-j>`, `<C-k>`, and `<C-l>` move
-between windows and tmux panes alike, and `<C-\>` goes back to the previous
-one.
+Splits, focus, size, and tabs. In Rex, `<M-D-h/j/k/l>` (Option-Cmd) move focus
+between windows and Rex panes alike, `<S-M-D-h/j/k/l>` move the window or pane,
+`<C-D-h/j/k/l>` resize it and `<D-w>` closes it; dotmeow's rex-config binds the
+same keys in Rex. `<C-h>`, `<C-j>`, `<C-k>`, and `<C-l>` move focus too, from
+inside the editor.
 
 | Key | Action | Modes |
 | --- | --- | --- |

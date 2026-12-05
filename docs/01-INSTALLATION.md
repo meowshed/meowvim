@@ -59,7 +59,7 @@ changes PATH, therefore works without touching this configuration.
 
 ## Platform notes
 
-On macOS, use Ghostty, Kitty, WezTerm, or iTerm2. meowvim enables true color
+On macOS, use Rex, Ghostty, Kitty, WezTerm, or iTerm2. meowvim enables true color
 only when the terminal advertises it, because forcing it under a multiplexer
 that does not support it causes partial redraws.
 
@@ -103,10 +103,9 @@ meowctl apply
 ```
 
 dotmeow brings the rest of the terminal environment with it, including the
-ghostty, tmux, fish, ripgrep, and lazygit configurations meowvim expects. The
-ghostty theme follows the system appearance between Catppuccin Latte and Mocha,
-which is the pair meowvim defaults to, so the editor and the terminal switch
-together.
+Rex, fish, ripgrep, and lazygit configurations meowvim expects. Rex follows the
+system appearance between Catppuccin Latte and Mocha, which is the pair meowvim
+defaults to, so the editor and the terminal switch together.
 
 If `~/.config/nvim` already exists and is not a Git clone, the component logs a
 message and skips, so your files stay where they are. Move the directory aside
