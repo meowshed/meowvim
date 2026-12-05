@@ -109,6 +109,21 @@ test_config_schema() {
     return 1
 }
 
+# Test: a saved session is restored only when nothing else was (unit tests)
+test_session_restore() {
+    log_test "Running the session restore unit tests..."
+
+    local output
+    if output=$(cd "$NVIM_CONFIG" && nvim -l tests/session_test.lua 2>&1); then
+        log_success "Session restore unit tests pass"
+        return 0
+    fi
+
+    log_error "Session restore unit tests failed:"
+    echo "$output" | grep -v "^ok "
+    return 1
+}
+
 # Test: User config validates
 test_user_config() {
     log_test "Validating user config..."
@@ -366,6 +381,7 @@ main() {
     test_nvim_starts || true
     test_config_loads || true
     test_config_schema || true
+    test_session_restore || true
     test_user_config || true
     test_plugins_load || true
     test_lsp_config || true

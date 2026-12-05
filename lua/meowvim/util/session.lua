@@ -72,6 +72,11 @@ local function fresh_interactive_start()
   if vim.api.nvim_buf_get_name(0) ~= "" then
     return false -- started with +cmd or an explicit buffer name
   end
+  -- Rex resumes nvim with `nvim -S <file>`, which loads before VimEnter and
+  -- may leave an unnamed buffer focused, so the check above can miss it.
+  if vim.tbl_contains(vim.v.argv, "-S") then
+    return false
+  end
   local uis = vim.api.nvim_list_uis()
   if #uis == 0 then
     return false -- headless
