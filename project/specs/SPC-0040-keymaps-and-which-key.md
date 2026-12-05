@@ -2,7 +2,7 @@
 id: SPC-0040
 artifact: spec
 status: live
-revised: 2026-11-29
+revised: 2026-12-05
 states: [REQ-0500, REQ-0510, REQ-0520, REQ-0530, REQ-0540, REQ-0550, REQ-0560, REQ-0580, REQ-0590, REQ-0591, REQ-0592, REQ-0593, REQ-0595]
 ---
 
@@ -17,7 +17,7 @@ This covers the mapping table, the which-key groups, the mappings plugins declar
 ## Boundary
 
 - `lua/meowvim/keymaps/` declares most mappings in one which-key table that `init.lua` assembles from one module per area, `prefixes`, `files`, `buffers`, `search`, `code`, `git`, `test_debug`, `ui` and `general`, grouped under `<leader>` as Files, Buffers, Windows, Swap, Search, Jump, Navigate, Code, Git, Tests, Review, Execute, Debug, Options, History, Yank, Notes, Help and Quit (from lua/meowvim/keymaps/init.lua, high).
-- Plugins declare their own keys in their spec: yanky's `p` and `P` family, the treesitter textobjects, tmux navigation on `<C-h/j/k/l>`, `<leader>cr` for inc-rename, `<leader>cs` for silicon, the blink insert-mode keys and mini.surround's `gs` keys (from lua/plugins/yanky.lua:23-42, lua/plugins/nvim-treesitter-textobjects.lua:31-80, lua/plugins/vim-tmux-navigator.lua:15-20, lua/plugins/inc-rename.lua:12-21, lua/plugins/silicon.lua:11-13, lua/plugins/blink-cmp.lua:43-101 and lua/plugins/mini-surround.lua:12-22, high).
+- Plugins declare their own keys in their spec: yanky's `p` and `P` family, the treesitter textobjects, window and Rex pane navigation on `<C-h/j/k/l>` and `<M-D-h/j/k/l>`, `<leader>cr` for inc-rename, `<leader>cs` for silicon, the blink insert-mode keys and mini.surround's `gs` keys (from lua/plugins/yanky.lua:23-42, lua/plugins/nvim-treesitter-textobjects.lua:31-80, lua/plugins/vim-rex-navigator.lua:15-34, lua/plugins/inc-rename.lua:12-21, lua/plugins/silicon.lua:11-13, lua/plugins/blink-cmp.lua:43-101 and lua/plugins/mini-surround.lua:12-22, high).
 - Insert-mode `jj` and the Cyrillic `оо` leave insert mode, and `native.lua` holds the other plain mappings: the `q` recording guard, `<Tab>` buffer cycling and the fold keys (from lua/meowvim/keymaps/native.lua, high).
 - Commands: `:KeymapConflicts` and `:KeymapList [mode]` (from lua/meowvim/keymap_checker.lua:173-186, high).
 

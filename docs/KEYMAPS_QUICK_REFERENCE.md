@@ -81,8 +81,10 @@ from inside Neovim.
 
 | Key | Action |
 | --- | --- |
-| `<C-h>` `<C-j>` `<C-k>` `<C-l>` | Move between windows and tmux panes |
-| `<C-\>` | Back to the previous window or tmux pane |
+| `<C-h>` `<C-j>` `<C-k>` `<C-l>` | Move between windows and Rex panes |
+| `<M-D-h/j/k/l>` | Move between windows and Rex panes (Option-Cmd, also from Rex) |
+| `<S-M-D-h/j/k/l>` / `<C-D-h/j/k/l>` | Move / resize the window or Rex pane |
+| `<D-w>` | Close the window or Rex pane |
 | `<leader>ws` / `<leader>wv` | Split below / right |
 | `<leader>wc` / `<leader>wo` | Close this / all others |
 | `<leader>wt` / `<leader>wT` | New / close tab |

@@ -34,7 +34,7 @@ back on the pinned commits.
 Install a Nerd Font and select it in your terminal, not in Neovim. To go
 without icons, set `ui.icons = false` in `~/.config/meowvim/config.lua`.
 
-### Colors look wrong, or the screen tears under tmux
+### Colors look wrong, or the screen tears under a multiplexer
 
 meowvim enables true color only when the terminal advertises it through
 `COLORTERM`, `TERM`, or `TERM_PROGRAM`. Forcing it where it is unsupported
