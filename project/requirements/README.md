@@ -116,7 +116,7 @@
 | [REQ-0875](REQ-0875-readme-keeps-taglines.md) | The README MUST keep the original taglines. | withdrawn |
 | [REQ-0876](REQ-0876-raycast-headers-kept.md) | Shell scripts MUST keep their Raycast metadata after the standard header. | withdrawn |
 | [REQ-0877](REQ-0877-meowg1k-spelling.md) | The AI tool's name MUST be spelled "meowg1k". | withdrawn |
-| [REQ-0878](REQ-0878-recommend-jetbrains-mono.md) | The docs MUST name JetBrains Mono Nerd Font as the recommended font. | approved |
+| [REQ-0878](REQ-0878-recommend-maple-mono.md) | The docs MUST name Maple Mono NF as the recommended font. | approved |
 | [REQ-0880](REQ-0880-readme-opens-with-what-it-is.md) | The README MUST open with the project's name and what it is. | approved |
 | [REQ-0881](REQ-0881-readme-lists-features.md) | The README MUST list the configuration's features. | approved |
 | [REQ-0882](REQ-0882-readme-states-prerequisites.md) | The README MUST state the prerequisites, including the minimum Neovim version. | approved |
