@@ -4,7 +4,7 @@ artifact: requirement
 topic: docs
 class: functional
 status: approved
-revised: 2026-09-27
+revised: 2026-12-10
 elaborates: []
 verification: static
 ---
@@ -13,8 +13,10 @@ verification: static
 
 # REQ-0878
 
-The docs MUST name JetBrains Mono Nerd Font as the recommended font.
+The docs MUST name Maple Mono NF as the recommended font.
 
 (from https://github.com/meowshed/meowvim/pull/4#discussion_r2213634019, high)
 
 Settled by Claude on 2026-09-27, on the owner's instruction to answer the remaining onboarding gaps.
+
+Revised by Claude on 2026-12-10, on the owner's instruction to change the recommended font to Maple Mono NF.

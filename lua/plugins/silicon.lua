@@ -24,7 +24,7 @@ return {
     end
 
     require("nvim-silicon").setup({
-      font = "JetBrainsMono Nerd Font=34",
+      font = "Maple Mono NF=34",
       theme = "Dracula",
       -- Follows the active colorscheme instead of a hardcoded catppuccin teal.
       background = hl_bg("Visual", "#94e2d5"),

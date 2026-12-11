@@ -49,7 +49,7 @@ It must do the following, as the requirements in force state:
 - An update must be reversible to the plugin versions it replaced. (REQ-0985)
 - The repository must not carry binary image files. (REQ-0986)
 - Each plugin must be configured in exactly one spec file. (REQ-0987)
-- The docs must name JetBrains Mono Nerd Font as the recommended font. (REQ-0878)
+- The docs must name Maple Mono NF as the recommended font. (REQ-0878)
 - The README must open with the project's name and what it is. (REQ-0880)
 - The README must list the configuration's features. (REQ-0881)
 - The README must state the prerequisites, including the minimum Neovim version. (REQ-0882)

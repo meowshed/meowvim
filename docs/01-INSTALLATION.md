@@ -11,7 +11,7 @@ color. It checks for everything else at runtime and does without what it cannot
 find, so a minimal install works and grows as you add tools.
 
 Install a Nerd Font and select it in your terminal, otherwise icons render as
-boxes. JetBrains Mono Nerd Font is the one the code screenshots assume.
+boxes. Maple Mono NF is the one the code screenshots assume.
 
 ## Install
 
