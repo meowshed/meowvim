@@ -289,9 +289,9 @@ test_keymap_conflicts() {
     local lua_script='
 local conflicts = require("meowvim.keymap_checker").get_conflicts()
 if #conflicts == 0 then
-  io.write("No keymap conflicts\n")
+  io.write("\nNo keymap conflicts\n")
 else
-  io.write(string.format("Found %d conflicts:\n", #conflicts))
+  io.write(string.format("\nFound %d conflicts:\n", #conflicts))
   for _, c in ipairs(conflicts) do
     io.write(string.format("  [%s] %s\n", c.mode, c.lhs))
   end

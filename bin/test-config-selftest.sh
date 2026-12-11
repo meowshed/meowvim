@@ -168,6 +168,10 @@ expect "a failing exit status fails the start check" \
 expect "a keymap check that prints no result fails" \
     1 "Keymap conflict check printed no result" \
     no_result test_keymap_conflicts
+# Neovim nightly writes a deprecation warning to stderr with no newline.
+expect "a deprecation warning before the result passes the keymap check" \
+    0 "No keymap conflicts detected" \
+    inject_lua "vim.deprecate('vim.F.if_nil', nil, '0.14')" test_keymap_conflicts
 
 if [ "$failures" -ne 0 ]; then
     exit 1
