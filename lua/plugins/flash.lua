@@ -23,11 +23,9 @@ return {
       -- char_actions dropped flash's clever-f bindings (pressing the motion key
       -- again to advance, its uppercase to go back).
       char = {
-        -- f/t jump straight to the match instead of entering the
-        -- label-selection loop. That loop was what left match highlights
-        -- lingering across buffers (surviving <space><space> and typing),
-        -- because it kept a separate flash state alive. ;/, still repeat.
-        jump_labels = false,
+        -- Show labels for farther character-motion targets. The nearest
+        -- match is still selected first, and Enter exits the label loop.
+        jump_labels = true,
         search = {
           wrap = false,
         },

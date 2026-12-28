@@ -226,7 +226,9 @@ return {
         vim.cmd("Copilot enable")
         vim.notify("Copilot: ON", vim.log.levels.INFO)
       else
-        vim.cmd("Copilot disable")
+        if package.loaded["copilot"] then
+          vim.cmd("Copilot disable")
+        end
         vim.notify("Copilot: OFF", vim.log.levels.WARN)
       end
     end,

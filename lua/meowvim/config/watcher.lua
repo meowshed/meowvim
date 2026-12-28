@@ -51,7 +51,7 @@ local function schedule_reload()
   end
 
   -- Create new uv timer for proper control
-  debounce_timer = vim.loop.new_timer()
+  debounce_timer = vim.uv.new_timer()
   if debounce_timer then
     debounce_timer:start(
       500,
@@ -82,7 +82,7 @@ function M.watch(filepath, callback)
   end
 
   -- Create file watcher
-  local w = vim.loop.new_fs_event()
+  local w = vim.uv.new_fs_event()
   if not w then
     return
   end

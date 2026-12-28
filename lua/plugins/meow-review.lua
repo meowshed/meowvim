@@ -28,7 +28,33 @@ return {
   "meowshed/meow.review.nvim",
   -- dir = "/Users/retran/workspace/meow.review.nvim", -- local dev override
   dependencies = { "MunifTanjim/nui.nvim" },
-  event = "VeryLazy",
+  cmd = "MeowReview",
+  -- Only auto-load when the project already has a review store; otherwise
+  -- <leader>r* and :MeowReview load the plugin on first use.
+  init = function()
+    local group = vim.api.nvim_create_augroup("meowvim-review-autoload", { clear = true })
+    local function maybe_load()
+      if package.loaded["meow.review"] then
+        return true
+      end
+      local root = vim.fs.root(0, ".git") or vim.fn.getcwd()
+      if vim.uv.fs_stat(vim.fs.joinpath(root, ".cache/meow-review")) then
+        require("lazy").load({ plugins = { "meow.review.nvim" } })
+        return true
+      end
+    end
+
+    vim.api.nvim_create_autocmd("User", {
+      group = group,
+      pattern = "VeryLazy",
+      once = true,
+      callback = maybe_load,
+    })
+    vim.api.nvim_create_autocmd("DirChanged", {
+      group = group,
+      callback = maybe_load,
+    })
+  end,
   -- lazy.nvim guesses `meow` from the repository name, which isn't a module,
   -- so without this it never calls setup() with the opts below.
   main = "meow.review",

@@ -16,7 +16,7 @@ opt.synmaxcol = 240
 opt.number = true
 opt.relativenumber = true
 opt.signcolumn = "yes"
-opt.cursorline = true
+opt.cursorline = false
 -- Enable true-color only when the terminal supports it.
 -- Zellij and tmux may report TERM=xterm-256color without COLORTERM=truecolor,
 -- which causes partial-redraw glitches when termguicolors is forced on.
@@ -97,7 +97,7 @@ opt.titlelen = 70
 opt.titlestring = "meowvim - Purr-fect Neovim"
 
 opt.spelllang = { "en_us" }
-opt.spellsuggest = { "best", "9" }
+opt.spellsuggest = { "fast", "9" }
 opt.spelloptions:append("camel")
 
 local spell_dir = vim.fn.stdpath("config") .. "/spell"
@@ -105,12 +105,41 @@ vim.fn.mkdir(spell_dir, "p")
 opt.spellfile = spell_dir .. "/en.utf-8.add"
 
 -- Force a full redraw after terminal resize to prevent partial-redraw glitches
--- under Zellij, tmux, and other multiplexers.
+-- under Rex, Zellij, tmux, and other multiplexers. Debounced so dragging a pane
+-- border does not trigger synchronous full redraws on every resize tick.
+local resize_timer = nil
 vim.api.nvim_create_autocmd("VimResized", {
   group = vim.api.nvim_create_augroup("meowvim-resize-redraw", { clear = true }),
   callback = function()
-    vim.cmd("wincmd =")
-    vim.cmd("redraw!")
+    if resize_timer then
+      if not resize_timer:is_closing() then
+        resize_timer:stop()
+        resize_timer:close()
+      end
+      resize_timer = nil
+    end
+    local timer = vim.uv.new_timer()
+    if timer then
+      resize_timer = timer
+      timer:start(
+        50,
+        0,
+        vim.schedule_wrap(function()
+          if resize_timer ~= timer then
+            return
+          end
+          if not timer:is_closing() then
+            timer:stop()
+            timer:close()
+          end
+          resize_timer = nil
+          if vim.fn.getcmdwintype() == "" then
+            pcall(vim.cmd, "wincmd =")
+          end
+          vim.cmd("redraw!")
+        end)
+      )
+    end
   end,
 })
 

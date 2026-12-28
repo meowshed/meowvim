@@ -9,6 +9,21 @@
 
 return {
   "windwp/nvim-ts-autotag",
-  event = { "BufReadPre", "BufNewFile" },
+  ft = {
+    "astro",
+    "glimmer",
+    "handlebars",
+    "hbs",
+    "html",
+    "javascriptreact",
+    "jsx",
+    "markdown",
+    "php",
+    "svelte",
+    "tsx",
+    "typescriptreact",
+    "vue",
+    "xml",
+  },
   opts = {},
 }

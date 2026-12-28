@@ -110,8 +110,8 @@ it recognizes, such as a `tsconfig.json` or a `go.mod`.
 ### Linting does nothing
 
 `:LintInfo` lists the linters for the filetype and marks the ones that resolve.
-Names differ from binaries here: `golangcilint` runs `golangci-lint`, and
-`clippy` runs `cargo`.
+Names can differ from binaries here: `golangcilint` runs `golangci-lint`. Rust
+clippy diagnostics come from `rust-analyzer` rather than `nvim-lint`.
 
 ## Syntax and folds
 

@@ -4,15 +4,17 @@
 -- @file: lua/meowvim/day_night.lua
 -- @brief: Day/night mode system with system theme sync
 --
--- Appearance detection shells out to the OS, which is far too slow to do on the
--- main loop: a single `osascript` call costs ~110ms. Every probe therefore runs
--- through `vim.system()` asynchronously and answers from `cached_appearance`,
--- refreshed on a slow timer and whenever the terminal regains focus.
+-- Appearance detection shells out to the OS, which is too slow for the main
+-- loop. Every probe therefore runs through `vim.system()` asynchronously and
+-- answers from `cached_appearance`, refreshed on a slow timer and whenever the
+-- terminal regains focus.
 
 local M = {}
 
 local timer = nil
 local is_watching = false
+local is_probing = false
+local pending_callbacks = {}
 local cached_appearance = nil
 
 local POLL_INTERVAL_MS = 30000
@@ -23,19 +25,16 @@ local function appearance_probes()
   if vim.fn.has("mac") == 1 then
     return {
       {
-        cmd = { "osascript", "-e", 'tell app "System Events" to tell appearance preferences to get dark mode' },
-        parse = function(out)
-          if out:match("true") then
-            return "night"
-          elseif out:match("false") then
-            return "day"
-          end
-        end,
-      },
-      {
+        -- `defaults read` takes ~35ms with no Apple Events IPC, unlike
+        -- `osascript` (~230ms, wakes System Events). macOS removes the key in
+        -- light mode (non-zero exit code) and stores "Dark" in dark mode.
         cmd = { "defaults", "read", "-g", "AppleInterfaceStyle" },
-        parse = function(out)
-          return out:match("Dark") and "night" or nil
+        allow_nonzero = true,
+        parse = function(out, code)
+          if code == 0 and out:match("Dark") then
+            return "night"
+          end
+          return "day"
         end,
       },
     }
@@ -106,12 +105,27 @@ end
 -- Detect the system appearance without blocking; `callback` receives
 -- "day" | "night" | nil.
 local function detect_appearance(callback)
+  table.insert(pending_callbacks, callback)
+  if is_probing then
+    return
+  end
+  is_probing = true
+
   local probes = appearance_probes()
+
+  local function finish(mode)
+    is_probing = false
+    local callbacks = pending_callbacks
+    pending_callbacks = {}
+    for _, cb in ipairs(callbacks) do
+      cb(mode)
+    end
+  end
 
   local function try(index)
     local probe = probes[index]
     if not probe then
-      callback(nil)
+      finish(nil)
       return
     end
 
@@ -120,17 +134,26 @@ local function detect_appearance(callback)
       return
     end
 
-    vim.system(probe.cmd, { text = true }, function(result)
-      local mode = result.code == 0 and result.stdout and probe.parse(result.stdout) or nil
+    local ok = pcall(vim.system, probe.cmd, { text = true }, function(result)
+      local mode = nil
+      if result.code == 0 or probe.allow_nonzero then
+        local parse_ok, parsed = pcall(probe.parse, result.stdout or "", result.code)
+        if parse_ok then
+          mode = parsed
+        end
+      end
       vim.schedule(function()
         if mode then
           cached_appearance = mode
-          callback(mode)
+          finish(mode)
         else
           try(index + 1)
         end
       end)
     end)
+    if not ok then
+      try(index + 1)
+    end
   end
 
   try(1)

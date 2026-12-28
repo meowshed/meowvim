@@ -9,13 +9,16 @@ local snacks_picker_patched = false
 
 -- Neovim 0.12.3 bug: vim.treesitter.get_range() can receive a nil node
 -- from injection query captures, causing a crash in the highlighter.
--- Guard against it by returning a zero-range instead of crashing.
-local _orig_ts_get_range = vim.treesitter.get_range
-vim.treesitter.get_range = function(node, source, metadata)
-  if node == nil then
-    return { 0, 0, 0, 0, 0, 0 }
+-- Apply only on 0.12.x so newer Neovim versions avoid wrapping a hot path.
+local _nvim_ver = vim.version()
+if _nvim_ver.major == 0 and _nvim_ver.minor == 12 then
+  local _orig_ts_get_range = vim.treesitter.get_range
+  vim.treesitter.get_range = function(node, source, metadata)
+    if node == nil then
+      return { 0, 0, 0, 0, 0, 0 }
+    end
+    return _orig_ts_get_range(node, source, metadata)
   end
-  return _orig_ts_get_range(node, source, metadata)
 end
 
 -- Neovim core bug: `$/progress` notifications without a `token` crash the

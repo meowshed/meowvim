@@ -12,9 +12,9 @@ function M.profile_function(fn, iterations)
   local times = {}
 
   for i = 1, iterations do
-    local start = vim.loop.hrtime()
+    local start = vim.uv.hrtime()
     fn()
-    local elapsed = (vim.loop.hrtime() - start) / 1000000 -- Convert to ms
+    local elapsed = (vim.uv.hrtime() - start) / 1000000 -- Convert to ms
     table.insert(times, elapsed)
   end
 
@@ -116,9 +116,9 @@ end
 
 -- Measure current buffer rendering performance
 function M.measure_buffer_render()
-  local start = vim.loop.hrtime()
+  local start = vim.uv.hrtime()
   vim.cmd("redraw!")
-  local elapsed = (vim.loop.hrtime() - start) / 1000000
+  local elapsed = (vim.uv.hrtime() - start) / 1000000
 
   vim.notify(string.format("Buffer render time: %.2fms", elapsed), vim.log.levels.INFO)
   return elapsed

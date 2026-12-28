@@ -9,4 +9,5 @@
 -- unknown icon until Copilot loads on InsertEnter.
 return {
   "AndreM222/copilot-lualine",
+  lazy = true,
 }

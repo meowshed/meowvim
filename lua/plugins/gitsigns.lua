@@ -17,6 +17,8 @@ return {
       current_line_blame_opts = {
         delay = 500,
       },
+      update_debounce = 200,
+      max_file_length = 10000,
     }
   end,
 }

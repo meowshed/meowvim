@@ -10,10 +10,7 @@ return {
   version = "v2.*", -- v2 deprecates .setup(); we use vim.lsp.config() + vim.lsp.enable() directly
   lazy = false,
   dependencies = {
-    -- blink.cmp adds its completion capabilities to vim.lsp.config("*") when
-    -- it loads, so it has to load before the first server starts.
-    "saghen/blink.cmp",
-    "b0o/SchemaStore.nvim",
+    { "b0o/SchemaStore.nvim", lazy = true },
   },
   config = function()
     local is_ci = vim.env.CI or vim.env.DOCKER or vim.fn.filereadable("/.dockerenv") == 1
@@ -209,7 +206,7 @@ return {
             },
             chktex = {
               onOpenAndSave = true,
-              onEdit = true,
+              onEdit = false,
             },
           },
         },
