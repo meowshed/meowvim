@@ -68,6 +68,9 @@ local function build_opts()
       icons_enabled = icons_enabled,
       component_separators = { left = "|", right = "|" },
       section_separators = { left = "", right = "" },
+      refresh = {
+        refresh_time = 50,
+      },
       disabled_filetypes = {
         winbar = WINBAR_EXCLUDED,
       },
@@ -91,7 +94,12 @@ local function build_opts()
       },
       lualine_b = {},
       lualine_c = {
-        "branch",
+        {
+          function()
+            return vim.b.gitsigns_head or vim.g.gitsigns_head or ""
+          end,
+          icon = "",
+        },
         { "diff", source = gitsigns_diff },
         { "filename", path = 1 },
       },
@@ -182,8 +190,7 @@ vim.api.nvim_create_autocmd({ "RecordingEnter", "RecordingLeave" }, {
 
 return {
   "nvim-lualine/lualine.nvim",
-  lazy = false,
-  priority = 1000,
+  event = "VeryLazy",
   dependencies = {
     "nvim-mini/mini.icons",
     "AndreM222/copilot-lualine",

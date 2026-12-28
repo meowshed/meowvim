@@ -28,7 +28,9 @@ M.themes = {
         background = { light = "latte", dark = "mocha" },
         transparent_background = transparency > 0,
         default_integrations = true,
-        auto_integrations = true,
+        -- All used integrations are listed below; disabling auto-detection
+        -- avoids scanning every lazy.nvim plugin spec on startup.
+        auto_integrations = false,
         integrations = {
           blink_cmp = true,
           dap = true,

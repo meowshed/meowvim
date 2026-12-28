@@ -16,6 +16,14 @@ return {
       query = {
         lua = "rainbow-blocks",
       },
+      -- The global strategy re-queries the whole buffer on every edit; skip
+      -- special and large buffers so typing never stalls.
+      condition = function(bufnr)
+        if vim.bo[bufnr].buftype ~= "" or vim.bo[bufnr].filetype == "bigfile" then
+          return false
+        end
+        return vim.api.nvim_buf_line_count(bufnr) <= 2000
+      end,
     })
   end,
 }

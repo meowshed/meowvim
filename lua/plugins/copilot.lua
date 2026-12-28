@@ -15,7 +15,20 @@
 return {
   "zbirenbaum/copilot.lua",
   cmd = "Copilot",
-  event = "InsertEnter",
+  -- Only load on InsertEnter when Copilot is enabled at startup; otherwise keep
+  -- copilot-language-server unloaded until :Copilot, <leader>oC, or a restored
+  -- session enables it.
+  event = vim.g.copilot_enabled and "InsertEnter" or nil,
+  init = function()
+    vim.api.nvim_create_autocmd("SessionLoadPost", {
+      group = vim.api.nvim_create_augroup("meowvim-copilot-session", { clear = true }),
+      callback = function()
+        if vim.g.copilot_enabled and not package.loaded["copilot"] then
+          require("lazy").load({ plugins = { "copilot.lua" } })
+        end
+      end,
+    })
+  end,
   opts = {
     -- The panel maps <M-CR> globally, and nothing here opens it.
     panel = { enabled = false },
@@ -61,9 +74,7 @@ return {
       end,
     })
 
-    -- The plugin loads on InsertEnter regardless of the user config, so honour
-    -- `toggles.copilot` / `core.enable_copilot` here. Without this Copilot kept
-    -- suggesting inline completions while the config said it was disabled.
+    -- Honour `toggles.copilot` if the plugin was loaded via :Copilot while off.
     -- <leader>oC drives :Copilot enable / :Copilot disable from the same flag.
     if not vim.g.copilot_enabled then
       require("copilot.command").disable()

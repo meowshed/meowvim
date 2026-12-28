@@ -31,6 +31,9 @@ return {
         end,
         default_settings = {
           ["rust-analyzer"] = {
+            check = {
+              command = "clippy",
+            },
             files = {
               exclude = {
                 ".agents",

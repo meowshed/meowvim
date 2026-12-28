@@ -32,11 +32,11 @@ return {
     { "=P", "<Plug>(YankyPutBeforeFilter)", desc = "Put Before with Filter" },
   },
   opts = {
-    -- Everything else (shada-backed 100-entry ring, numbered-register sync,
-    -- system clipboard sync) already matches yanky's defaults; only the
-    -- highlight duration is shortened. preserve_cursor_position is on by
-    -- default too, but it acts only through <Plug>(YankyYank), and y isn't
-    -- mapped to it, so a yank still moves the cursor the way Vim's does.
+    -- Disable FocusGained pbpaste sync: on macOS it stalls pane switches
+    -- whenever Universal Clipboard or a clipboard manager is active.
+    system_clipboard = {
+      sync_with_ring = false,
+    },
     highlight = {
       timer = 200,
     },

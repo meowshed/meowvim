@@ -25,12 +25,11 @@
 return {
   "saghen/blink.cmp",
   version = "1.*",
-  -- Not lazy: blink's plugin/blink-cmp.lua registers its completion
-  -- capabilities with vim.lsp.config("*") when it's sourced, and that has to
-  -- happen before the first server starts, so any `event` here would be late.
-  lazy = false,
+  -- Load on BufReadPre/BufNewFile (before FileType attaches any LSP server)
+  -- and VeryLazy (covering Lua-created scratch buffers) without paying for
+  -- blink.cmp on the startup critical path.
+  event = { "BufReadPre", "BufNewFile", "InsertEnter", "CmdlineEnter", "VeryLazy" },
   dependencies = {
-    "L3MON4D3/LuaSnip",
     "nvim-mini/mini.icons",
     "ribru17/blink-cmp-spell",
   },
@@ -44,8 +43,8 @@ return {
         preset = "none",
         ["<C-j>"] = {
           function()
-            local ok, suggestion = pcall(require, "copilot.suggestion")
-            if ok and suggestion.is_visible() then
+            local suggestion = package.loaded["copilot.suggestion"]
+            if suggestion and suggestion.is_visible() then
               suggestion.dismiss()
             end
             return false
@@ -55,8 +54,8 @@ return {
         },
         ["<C-k>"] = {
           function()
-            local ok, suggestion = pcall(require, "copilot.suggestion")
-            if ok and suggestion.is_visible() then
+            local suggestion = package.loaded["copilot.suggestion"]
+            if suggestion and suggestion.is_visible() then
               suggestion.dismiss()
             end
             return false
@@ -66,8 +65,8 @@ return {
         },
         ["<C-l>"] = {
           function(cmp)
-            local ok, suggestion = pcall(require, "copilot.suggestion")
-            if ok and suggestion.is_visible() then
+            local suggestion = package.loaded["copilot.suggestion"]
+            if suggestion and suggestion.is_visible() then
               suggestion.accept()
               return true
             end
@@ -82,8 +81,8 @@ return {
         ["<CR>"] = { "fallback" },
         ["<Esc>"] = {
           function(cmp)
-            local ok, suggestion = pcall(require, "copilot.suggestion")
-            local had_inline = ok and suggestion.is_visible()
+            local suggestion = package.loaded["copilot.suggestion"]
+            local had_inline = suggestion and suggestion.is_visible()
             if had_inline then
               suggestion.dismiss()
             end
@@ -115,6 +114,8 @@ return {
           spell = {
             name = "Spell",
             module = "blink-cmp-spell",
+            min_keyword_length = 3,
+            max_items = 5,
           },
         },
       },

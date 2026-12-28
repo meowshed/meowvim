@@ -16,22 +16,26 @@ return {
     -- language servers are installed per project, while treesitter parsers are
     -- always available, so the previous { "lsp", "indent" } fell straight
     -- through to indent folding in every buffer without an attached server.
-    provider_selector = function()
+    provider_selector = function(bufnr, filetype, buftype)
+      if buftype ~= "" or filetype == "bigfile" or vim.api.nvim_buf_line_count(bufnr) > 5000 then
+        return ""
+      end
+
       -- ufo accepts a function as the provider; returning one lets us chain
       -- three providers, while the {main, fallback} table form allows only two.
-      return function(bufnr)
+      return function(buf)
         local ufo = require("ufo")
         local promise = require("promise")
 
         local function fallback(err, provider)
           if type(err) == "string" and err:match("UfoFallbackException") then
-            return ufo.getFolds(bufnr, provider)
+            return ufo.getFolds(buf, provider)
           end
           return promise.reject(err)
         end
 
         return ufo
-          .getFolds(bufnr, "lsp")
+          .getFolds(buf, "lsp")
           :catch(function(err)
             return fallback(err, "treesitter")
           end)

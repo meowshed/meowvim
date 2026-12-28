@@ -5,19 +5,18 @@
 -- @brief: Asynchronous linting engine with multiple linter support.
 
 -- Linters are declared in full and filtered when linting actually runs, not at
--- startup: several nvim-lint names differ from the binary they invoke
--- (`golangcilint` runs `golangci-lint`, `clippy` runs `cargo`), and with
--- project-local mise toolchains a startup snapshot goes stale as soon as the
--- working directory changes.
+-- startup: some nvim-lint names differ from the binary they invoke
+-- (`golangcilint` runs `golangci-lint`), and with project-local mise
+-- toolchains a startup snapshot goes stale as soon as the working directory
+-- changes.
 local linters_by_ft = {
   lua = { "luacheck" },
-  python = { "pylint", "mypy" },
+  python = { "ruff" },
   javascript = { "eslint_d" },
   typescript = { "eslint_d" },
   javascriptreact = { "eslint_d" },
   typescriptreact = { "eslint_d" },
   go = { "golangcilint" },
-  rust = { "clippy" },
   markdown = { "markdownlint" },
   yaml = { "yamllint" },
   json = { "jsonlint" },
@@ -49,10 +48,9 @@ return {
     lint.linters_by_ft = linters_by_ft
 
     -- Only the deltas from nvim-lint's own definitions. Overriding `args`
-    -- replaces them wholesale, which is why pylint (`--from-stdin <file>`) and
-    -- golangcilint (version-dependent flags) are deliberately left alone.
-    -- nvim-lint takes `args` as a list and fails on a function, so the user's
-    -- config file is looked up once here.
+    -- replaces them wholesale, which is why golangcilint (version-dependent
+    -- flags) is deliberately left alone. nvim-lint takes `args` as a list and
+    -- fails on a function, so the user's config file is looked up once here.
     local markdownlint_args = { "--stdin" }
     local markdownlint_config = vim.fn.expand("~/.markdownlint.json")
     if vim.fn.filereadable(markdownlint_config) == 1 then
@@ -111,8 +109,18 @@ return {
       return names
     end
 
+    local MAX_LINT_LINES = 3000
+    local LINT_DEBOUNCE_MS = 300
+    local lint_timers = {}
+
     local function lint_buffer()
       if vim.g.lint_enabled == false then
+        return
+      end
+      if vim.bo.buftype ~= "" or vim.bo.filetype == "" or vim.bo.filetype == "bigfile" then
+        return
+      end
+      if vim.api.nvim_buf_line_count(0) > MAX_LINT_LINES then
         return
       end
 
@@ -122,18 +130,51 @@ return {
       end
     end
 
+    local function cancel_lint_timer(bufnr)
+      local timer = lint_timers[bufnr]
+      if timer then
+        if not timer:is_closing() then
+          timer:stop()
+          timer:close()
+        end
+        lint_timers[bufnr] = nil
+      end
+    end
+
     if auto_lint then
-      vim.api.nvim_create_autocmd({ "BufReadPost", "BufWritePost", "InsertLeave" }, {
-        group = vim.api.nvim_create_augroup("lint", { clear = true }),
+      local group = vim.api.nvim_create_augroup("lint", { clear = true })
+
+      vim.api.nvim_create_autocmd({ "BufReadPost", "BufWritePost" }, {
+        group = group,
         callback = function(args)
-          -- By the time the scheduled lint runs, the current buffer can be
-          -- another one, so lint the buffer the event fired for, if it still
-          -- exists.
-          vim.schedule(function()
-            if vim.api.nvim_buf_is_valid(args.buf) then
-              vim.api.nvim_buf_call(args.buf, lint_buffer)
-            end
-          end)
+          local bufnr = args.buf
+          cancel_lint_timer(bufnr)
+
+          local timer = vim.uv.new_timer()
+          if not timer then
+            return
+          end
+          lint_timers[bufnr] = timer
+          timer:start(
+            LINT_DEBOUNCE_MS,
+            0,
+            vim.schedule_wrap(function()
+              if lint_timers[bufnr] ~= timer then
+                return
+              end
+              cancel_lint_timer(bufnr)
+              if vim.api.nvim_buf_is_valid(bufnr) then
+                vim.api.nvim_buf_call(bufnr, lint_buffer)
+              end
+            end)
+          )
+        end,
+      })
+
+      vim.api.nvim_create_autocmd("BufWipeout", {
+        group = group,
+        callback = function(args)
+          cancel_lint_timer(args.buf)
         end,
       })
     end

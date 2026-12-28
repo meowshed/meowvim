@@ -15,5 +15,10 @@ return {
     max_lines = 3,
     min_window_height = 10,
     mode = "topline",
+    on_attach = function(bufnr)
+      return vim.bo[bufnr].buftype == ""
+        and vim.bo[bufnr].filetype ~= "bigfile"
+        and vim.api.nvim_buf_line_count(bufnr) <= 5000
+    end,
   },
 }

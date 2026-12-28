@@ -15,12 +15,12 @@ local function get_cache_file()
 end
 
 local function get_cache_mtime()
-  local stat = vim.loop.fs_stat(get_cache_file())
+  local stat = vim.uv.fs_stat(get_cache_file())
   return stat and stat.mtime.sec or 0
 end
 
 local function get_source_mtime(path)
-  local stat = vim.loop.fs_stat(path)
+  local stat = vim.uv.fs_stat(path)
   return stat and stat.mtime.sec or 0
 end
 

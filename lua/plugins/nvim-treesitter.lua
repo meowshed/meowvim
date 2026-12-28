@@ -21,10 +21,7 @@ return {
   lazy = false,
   build = ":TSUpdate",
   config = function()
-    -- Install parsers not bundled with Neovim 0.12.3.
-    -- Runs async in the background; safe to call on every startup
-    -- (no-op for already-installed parsers).
-    require("nvim-treesitter").install({
+    local ensure_parsers = {
       "bash",
       "c_sharp",
       "css",
@@ -52,7 +49,28 @@ return {
       "tsx",
       "typescript",
       "yaml",
-    })
+    }
+
+    -- Check installed parsers directly (two fast dir scans) and only invoke
+    -- nvim-treesitter.install() when something is missing. Keeping this in
+    -- config() rather than VeryLazy ensures headless CI installs parsers too.
+    local ts = require("nvim-treesitter")
+    local installed = {}
+    for _, lang in ipairs(ts.get_installed()) do
+      installed[lang] = true
+    end
+    local missing = {}
+    for _, lang in ipairs(ensure_parsers) do
+      if not installed[lang] then
+        table.insert(missing, lang)
+      end
+    end
+    if #missing > 0 then
+      ts.install(missing)
+    end
+
+    local MAX_TS_BYTES = 512 * 1024
+    local MAX_TS_LINES = 10000
 
     -- The rewritten nvim-treesitter dropped the `highlight` module: starting
     -- the parser is now the config's job. Neovim only does it on its own for
@@ -61,7 +79,22 @@ return {
     vim.api.nvim_create_autocmd("FileType", {
       group = vim.api.nvim_create_augroup("meowvim-treesitter-start", { clear = true }),
       callback = function(args)
-        local lang = vim.treesitter.language.get_lang(vim.bo[args.buf].filetype)
+        local ft = vim.bo[args.buf].filetype
+        if ft == "bigfile" then
+          return
+        end
+        if vim.api.nvim_buf_line_count(args.buf) > MAX_TS_LINES then
+          return
+        end
+        local name = vim.api.nvim_buf_get_name(args.buf)
+        if name ~= "" then
+          local stat = vim.uv.fs_stat(name)
+          if stat and stat.size > MAX_TS_BYTES then
+            return
+          end
+        end
+
+        local lang = vim.treesitter.language.get_lang(ft)
         if not lang then
           return
         end

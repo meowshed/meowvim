@@ -55,7 +55,10 @@ return {
         },
       },
 
-      bigfile = {},
+      bigfile = {
+        size = 512 * 1024,
+        line_length = 1000,
+      },
       dim = {},
       explorer = {},
       -- GitHub CLI integration: gh_pr / gh_issue / gh_diff / gh_actions pickers.
@@ -76,6 +79,9 @@ return {
       words = {},
       image = {
         enabled = image_preview,
+        -- Skip inline doc scanning on markdown/tsx/html buffers to avoid
+        -- extra treesitter passes and converter spawns while editing code.
+        doc = { enabled = false },
       },
       -- No `scope` module: mini.indentscope draws the scope and owns ii, ai, [i, and ]i,
       -- and snacks.scope would map the same keys. snacks.dim calls the scope API

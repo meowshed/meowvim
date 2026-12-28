@@ -12,11 +12,22 @@ vim.g.loaded_ruby_provider = 0
 vim.g.loaded_perl_provider = 0
 vim.g.loaded_node_provider = 0
 
--- Add mise shims to PATH (replaces Mason for project-local tool versions)
+-- Add mise shims to PATH (replaces Mason for project-local tool versions).
+-- Place shims right after any activated mise/installs entries so direct tool
+-- binaries avoid shim overhead while shims still take precedence over /usr/bin.
 local mise_shims = vim.fn.expand("~/.local/share/mise/shims")
-if vim.fn.isdirectory(mise_shims) == 1 and not (vim.env.PATH or ""):find(mise_shims, 1, true) then
+local current_path = vim.env.PATH or ""
+if vim.fn.isdirectory(mise_shims) == 1 and not current_path:find(mise_shims, 1, true) then
   local separator = vim.uv.os_uname().sysname:find("Windows") and ";" or ":"
-  vim.env.PATH = mise_shims .. separator .. (vim.env.PATH or "")
+  local entries = vim.split(current_path, separator, { plain = true, trimempty = true })
+  local insert_at = 1
+  for i, entry in ipairs(entries) do
+    if entry:find("mise/installs", 1, true) then
+      insert_at = i + 1
+    end
+  end
+  table.insert(entries, insert_at, mise_shims)
+  vim.env.PATH = table.concat(entries, separator)
 end
 
 -- Load meowvim configuration system
@@ -72,8 +83,10 @@ require("lazy").setup({
   checker = {
     enabled = config_ok and config.get("core.update_check", true) or false,
     notify = false,
+    frequency = 86400,
   },
   change_detection = {
+    enabled = false,
     notify = false,
   },
   performance = {
@@ -98,17 +111,24 @@ require("meowvim.util.hooks").setup()
 require("meowvim.util.patches").setup()
 require("meowvim.keymaps").setup()
 
--- Setup meowvim commands and file watcher
+-- Setup meowvim commands, file watcher, and auxiliary utilities off the startup path
 if config_ok then
-  require("meowvim.commands").setup()
-  config.setup_watcher()
-
-  -- Load meowvim utilities
-  require("meowvim.colorscheme_switcher")
-  require("meowvim.keymap_checker")
-  require("meowvim.profiler")
   require("meowvim.startup_tracker")
-  require("meowvim.day_night").setup()
-  require("meowvim.day_night_presets").setup()
-  require("meowvim.theme_manager").setup()
+
+  vim.api.nvim_create_autocmd("User", {
+    group = vim.api.nvim_create_augroup("meowvim-deferred-init", { clear = true }),
+    pattern = "VeryLazy",
+    once = true,
+    callback = function()
+      require("meowvim.commands").setup()
+      config.setup_watcher()
+
+      require("meowvim.colorscheme_switcher")
+      require("meowvim.keymap_checker")
+      require("meowvim.profiler")
+      require("meowvim.day_night").setup()
+      require("meowvim.day_night_presets").setup()
+      require("meowvim.theme_manager").setup()
+    end,
+  })
 end

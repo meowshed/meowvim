@@ -42,15 +42,15 @@ local formatters_by_ft = {
   gdshader = { "clang_format" },
   tex = { "latexindent" },
   bib = { "bibtex-tidy" },
-  -- Applies to filetypes without an entry above. codespell and
-  -- trim_whitespace are always available, so a static list would stop
-  -- `lsp_format = "fallback"` from ever reaching a language server such as
-  -- dockerls. Return nothing when an attached client can format instead.
+  -- Applies to filetypes without an entry above. trim_whitespace is always
+  -- available, so a static list would stop `lsp_format = "fallback"` from ever
+  -- reaching a language server such as dockerls. Return nothing when an
+  -- attached client can format instead.
   ["_"] = function(bufnr)
     if #vim.lsp.get_clients({ bufnr = bufnr, method = "textDocument/formatting" }) > 0 then
       return {}
     end
-    return { "codespell", "trim_whitespace" }
+    return { "trim_whitespace" }
   end,
 }
 
@@ -80,9 +80,9 @@ return {
         lsp_format = "fallback", -- Use LSP formatting if no external formatter available
       },
 
-      -- Format on write for everything up to 800 lines; larger buffers are
-      -- handled asynchronously by format_after_save so the write does not block.
-      -- Anything past 5000 lines is left alone entirely.
+      -- Format on write for buffers up to 800 lines so :wq formats before exit;
+      -- larger buffers (801-5000 lines) format asynchronously via format_after_save.
+      -- Anything past 5000 lines is skipped entirely.
       format_on_save = function(bufnr)
         if vim.g.disable_autoformat or vim.b[bufnr].disable_autoformat then
           return
@@ -94,9 +94,7 @@ return {
           return
         end
 
-        -- Synchronous, so a slow formatter blocks :w. Keep it short and leave
-        -- the configurable timeout to explicit formatting.
-        return { timeout_ms = 750 }
+        return { timeout_ms = 500 }
       end,
 
       format_after_save = function(bufnr)
@@ -111,7 +109,7 @@ return {
           return
         end
 
-        return { timeout_ms = line_count > 2000 and 2000 or 750 }
+        return { timeout_ms = line_count > 2000 and 2000 or 1000 }
       end,
 
       formatters = {
